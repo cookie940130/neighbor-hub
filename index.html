@@ -1,0 +1,1793 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>이웃허브 · 향남·남양·수원</title>
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F3F4F6;
+    --fill-strong: #E6E8EC;
+    --text: #111214;
+    --quiet: #5F656E;
+    --faint: #8C929C;
+    --key: #111214;
+    --on-key: #FFFFFF;
+    --green: #15803D;
+    --green-bg: #EAF6EE;
+    --amber: #B45309;
+    --amber-bg: #FDF3E3;
+    --red: #B91C1C;
+    --red-bg: #FDECEC;
+    --blue: #1D4ED8;
+    --blue-bg: #EBF2FE;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgb(255 255 255 / .08);
+      --fill-strong: rgb(255 255 255 / .14);
+      --text: #F4F5F7;
+      --quiet: #B6BAC4;
+      --faint: #7E8490;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --green: #4ADE80;
+      --green-bg: rgb(74 222 128 / .14);
+      --amber: #FBBF24;
+      --amber-bg: rgb(251 191 36 / .14);
+      --red: #F87171;
+      --red-bg: rgb(248 113 113 / .14);
+      --blue: #60A5FA;
+      --blue-bg: rgb(96 165 250 / .14);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    padding-bottom: calc(92px + env(safe-area-inset-bottom));
+  }
+  button, input, textarea, select {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+    appearance: none;
+    -webkit-appearance: none;
+    border: none;
+    background: none;
+  }
+  button {
+    cursor: pointer;
+    transition: transform 120ms ease-out, opacity 120ms ease-out, background-color 120ms ease-out;
+  }
+  button:active { transform: scale(.97); }
+  a { color: inherit; text-decoration: none; }
+
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px 16px 0;
+  }
+
+  /* Header */
+  .top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  .brand p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--quiet);
+  }
+  .proto-badge {
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: var(--amber-bg);
+    color: var(--amber);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* Language strip */
+  .strip-wrap { min-width: 0; margin-bottom: 12px; }
+  .strip {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .strip::-webkit-scrollbar { display: none; }
+  .lang-chip, .chip {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--quiet);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .lang-chip.active, .chip.active {
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .chip.sub {
+    background: var(--fill);
+    min-height: 40px;
+    padding: 0 13px;
+    font-size: 13px;
+  }
+  .chip.sub.active {
+    background: var(--key);
+    color: var(--on-key);
+  }
+
+  /* Summary banner */
+  .hero {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 18px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .hero-num {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .hero-title {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+  .hero-sub {
+    font-size: 14px;
+    color: var(--quiet);
+    line-height: 1.45;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .stat {
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 10px 12px;
+    min-width: 0;
+  }
+  .stat b {
+    display: block;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .stat span {
+    display: block;
+    font-size: 12px;
+    color: var(--quiet);
+    margin-top: 2px;
+  }
+
+  /* Filters card */
+  .filters {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  /* Grid for cards */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 720px) {
+    .grid.two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+  .card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .card-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .card-meta {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--fill);
+    color: var(--quiet);
+  }
+  .tag.area { background: var(--blue-bg); color: var(--blue); }
+  .tag.cat-halal { background: var(--green-bg); color: var(--green); }
+  .tag.cat-support { background: var(--blue-bg); color: var(--blue); }
+  .tag.cat-admin { background: var(--amber-bg); color: var(--amber); }
+  .tag.sample { background: var(--fill); color: var(--quiet); }
+
+  .card-desc {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .info-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 13px;
+    color: var(--quiet);
+    line-height: 1.45;
+  }
+  .info-lines div strong {
+    color: var(--text);
+    font-weight: 600;
+    margin-right: 6px;
+  }
+  .card-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 2px;
+  }
+  .btn {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 12px;
+    background: var(--fill);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex: 1;
+    min-width: 110px;
+  }
+  .btn.primary {
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .btn.small {
+    min-height: 38px;
+    padding: 0 12px;
+    font-size: 13px;
+    flex: 0 0 auto;
+    min-width: auto;
+  }
+  .btn.liked {
+    background: var(--blue-bg);
+    color: var(--blue);
+  }
+
+  /* Compose form */
+  .compose-card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 16px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .compose-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .field {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--fill);
+    color: var(--text);
+    font-size: 14px;
+  }
+  .field:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--key);
+  }
+  textarea.field {
+    min-height: 84px;
+    resize: vertical;
+    line-height: 1.45;
+  }
+
+  /* Post replies */
+  .replies {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .reply-item {
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .reply-author {
+    font-weight: 700;
+    margin-right: 6px;
+  }
+  .reply-time {
+    color: var(--faint);
+    font-size: 12px;
+    margin-left: 6px;
+  }
+  .reply-form {
+    display: flex;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .reply-form .field {
+    background: var(--card);
+    min-height: 42px;
+    padding: 8px 12px;
+    flex: 1;
+  }
+  .orig-box {
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 8px 12px;
+    font-size: 13px;
+    color: var(--quiet);
+    line-height: 1.45;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .selectable {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  /* Bottom tab bar */
+  .tabbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--card);
+    padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 -4px 20px rgb(0 0 0 / .06);
+    z-index: 20;
+  }
+  .tab-inner {
+    width: 100%;
+    max-width: 960px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .tab-btn {
+    min-height: 48px;
+    border-radius: 14px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--quiet);
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    white-space: nowrap;
+    padding: 0 4px;
+  }
+  .bus-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 10px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: var(--green-bg);
+    color: var(--green);
+    flex-shrink: 0;
+  }
+  .bus-num.red {
+    background: var(--red-bg);
+    color: var(--red);
+  }
+  .bus-times {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  .bus-times b {
+    display: block;
+    font-size: 14px;
+    color: var(--text);
+    margin-top: 2px;
+  }
+  .bus-times span {
+    color: var(--quiet);
+    font-size: 12px;
+  }
+  .tab-btn.active {
+    background: var(--fill);
+    color: var(--text);
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(82px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(12px);
+    background: var(--key);
+    color: var(--on-key);
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease-out, transform 180ms ease-out;
+    z-index: 40;
+    max-width: calc(100% - 32px);
+    text-align: center;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .empty {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 28px 18px;
+    text-align: center;
+    color: var(--quiet);
+    font-size: 14px;
+  }
+  .note {
+    font-size: 12px;
+    color: var(--quiet);
+    line-height: 1.5;
+    margin-top: 12px;
+    padding: 0 4px;
+  }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <h1 id="t-app-title">이웃허브 · 향남·남양·수원</h1>
+      <p id="t-app-sub">외국인 근로자·이주민을 위한 동네 생활·소통 웹앱</p>
+    </div>
+    <span class="proto-badge" id="t-proto">시제품 v1</span>
+  </header>
+
+  <div class="strip-wrap">
+    <div class="strip" id="lang-strip"></div>
+  </div>
+
+  <!-- VIEW: INFO -->
+  <section id="view-info">
+    <div class="hero">
+      <div class="hero-title" id="t-hero-title">내 노선 주변 생활 정보 한곳에</div>
+      <div class="hero-sub" id="t-hero-sub">향남·남양·수원에서 실제로 운영 중인 지원센터, 할랄 마트·식당, 외국어 통신 매장을 모았어요.</div>
+      <div class="hero-stats">
+        <div class="stat"><b id="stat-hyangnam">18,869</b><span id="t-stat-hyangnam">향남 외국인</span></div>
+        <div class="stat"><b id="stat-namyang">8,473</b><span id="t-stat-namyang">남양 외국인</span></div>
+        <div class="stat"><b id="stat-places">10</b><span id="t-stat-places">등록 장소</span></div>
+      </div>
+    </div>
+
+    <div class="filters">
+      <div class="strip" id="area-strip"></div>
+      <div class="strip" id="cat-strip"></div>
+    </div>
+
+    <div class="grid two" id="places-list"></div>
+    <p class="note" id="t-info-note">방문 전 전화로 영업시간을 한 번 확인해 주세요. (통계 출처: 화성특례시청 · 행안부 2025.11 기준)</p>
+  </section>
+
+  <!-- VIEW: BUS -->
+  <section id="view-bus" class="hidden">
+    <div class="hero">
+      <div class="hero-title" id="t-bus-title">향남·남양 → 수원·서울 버스</div>
+      <div class="hero-sub" id="t-bus-sub">2026년 12월 공개시간표·경기버스정보 기준. 기점 출발 기준이라 중간 정류장은 더 늦게 도착해요.</div>
+    </div>
+
+    <div class="filters">
+      <div class="strip" id="bus-from-strip"></div>
+      <div class="strip" id="bus-to-strip"></div>
+    </div>
+
+    <div class="grid two" id="bus-list"></div>
+    <p class="note" id="t-bus-note">노선 개편·도로 사정으로 시간이 달라질 수 있어요. 출발 전 실시간 위치는 경기버스정보/네이버·카카오맵에서 확인해 주세요.</p>
+  </section>
+
+  <!-- VIEW: BOARD -->
+  <section id="view-board" class="hidden">
+    <div class="compose-card">
+      <div class="hero-title" id="t-board-title">동네 질문·소통 게시판</div>
+      <div class="hero-sub" id="t-board-sub">병원, 마트, 버스 막차, 생활 팁을 모국어로 편하게 물어보세요. (시제품에서는 기기에 저장돼요)</div>
+      <div class="compose-row">
+        <select class="field" id="post-area">
+          <option value="hyangnam">향남</option>
+          <option value="namyang">남양</option>
+          <option value="suwon">수원</option>
+        </select>
+        <select class="field" id="post-cat">
+          <option value="life">생활·편의</option>
+          <option value="halal">할랄·식당</option>
+          <option value="hospital">병원·약국</option>
+          <option value="bus">버스·교통</option>
+        </select>
+      </div>
+      <input class="field" id="post-author" placeholder="닉네임 (예: Aziz)">
+      <textarea class="field" id="post-body" placeholder="질문이나 공유할 동네 정보를 적어 주세요."></textarea>
+      <button class="btn primary" id="btn-submit-post" type="button">글 올리기</button>
+    </div>
+
+    <div class="strip-wrap">
+      <div class="strip" id="board-area-strip"></div>
+    </div>
+
+    <div class="grid" id="posts-list"></div>
+  </section>
+
+  <!-- VIEW: PROMO -->
+  <section id="view-promo" class="hidden">
+    <div class="hero">
+      <div class="hero-title" id="t-promo-title">초기 홍보 · 테스트 키트</div>
+      <div class="hero-sub" id="t-promo-sub">앱을 스토어에 올리기 전에 공단 페이스북·텔레그램·오픈채팅에 바로 뿌려 반응을 확인해 보세요.</div>
+    </div>
+
+    <div class="grid" id="promo-list"></div>
+  </section>
+</div>
+
+<nav class="tabbar">
+  <div class="tab-inner">
+    <button class="tab-btn active" data-tab="info" id="tab-info" type="button">생활정보</button>
+    <button class="tab-btn" data-tab="bus" id="tab-bus" type="button">버스·막차</button>
+    <button class="tab-btn" data-tab="board" id="tab-board" type="button">소통</button>
+    <button class="tab-btn" data-tab="promo" id="tab-promo" type="button">홍보문구</button>
+  </div>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const LANGS = [
+  { id: 'ko', label: '한국어' },
+  { id: 'en', label: 'English' },
+  { id: 'uz', label: "O'zbek" },
+  { id: 'bn', label: 'বাংলা' },
+  { id: 'vi', label: 'Tiếng Việt' }
+];
+
+const UI = {
+  ko: {
+    appTitle: '이웃허브 · 향남·남양·수원',
+    appSub: '외국인 근로자·이주민을 위한 동네 생활·소통 웹앱',
+    proto: '시제품 v1',
+    heroTitle: '내 노선 주변 생활 정보 한곳에',
+    heroSub: '향남·남양·수원에서 실제로 운영 중인 지원센터, 할랄 마트·식당, 외국어 통신 매장을 모았어요.',
+    statHyangnam: '향남 외국인',
+    statNamyang: '남양 외국인',
+    statPlaces: '등록 장소',
+    all: '전체',
+    areas: { hyangnam: '향남', namyang: '남양', suwon: '수원' },
+    cats: { halal: '할랄·음식', support: '지원센터', admin: '통신·행정' },
+    boardCats: { life: '생활·편의', halal: '할랄·식당', hospital: '병원·약국', bus: '버스·교통' },
+    addr: '주소',
+    hours: '시간',
+    tel: '전화',
+    call: '전화하기',
+    copyAddr: '주소 복사',
+    copied: '복사했어요!',
+    infoNote: '방문 전 전화로 영업시간을 한 번 확인해 주세요. (통계 출처: 화성특례시청 · 행안부 2025.11 기준)',
+    boardTitle: '동네 질문·소통 게시판',
+    boardSub: '병원, 마트, 버스 막차, 생활 팁을 모국어로 편하게 물어보세요. (시제품에서는 기기에 저장돼요)',
+    nickPh: '닉네임 (예: Aziz)',
+    bodyPh: '질문이나 공유할 동네 정보를 적어 주세요.',
+    submitPost: '글 올리기',
+    posted: '새 글이 등록됐어요!',
+    needBody: '내용을 먼저 적어 주세요.',
+    sample: '예시 글',
+    helpful: '도움돼요',
+    showOrig: '원문 보기',
+    hideOrig: '번역으로 보기',
+    replyPh: '댓글 달기...',
+    replyBtn: '등록',
+    replied: '댓글을 남겼어요!',
+    promoTitle: '초기 홍보 · 테스트 키트',
+    promoSub: '스토어 출시 전 공단 페이스북·텔레그램·오픈채팅에 바로 붙여 넣어 반응을 확인해 보세요.',
+    copyMsg: '홍보 문구 복사',
+    tabInfo: '생활정보',
+    tabBus: '버스·막차',
+    tabBoard: '소통',
+    tabPromo: '홍보문구',
+    busTitle: '향남·남양 → 수원·서울 버스',
+    busSub: '2026년 12월 공개시간표 기준. 기점 출발 시간이라 중간 정류장은 더 늦어요.',
+    busNote: '노선 개편·도로 사정으로 실제 도착이 달라질 수 있어요. 실시간 위치는 경기버스정보/지도앱에서 확인해 주세요.',
+    toSuwon: '수원 방면',
+    toSeoul: '서울 방면',
+    busTypeLocal: '일반',
+    busTypeExpress: '직행좌석',
+    firstLast: '첫차 · 막차',
+    headway: '배차간격',
+    via: '주요 경유',
+    empty: '조건에 맞는 항목이 아직 없어요.',
+    deletePost: '삭제',
+    deleted: '삭제했어요.'
+  },
+  en: {
+    appTitle: 'Neighbor Hub · Hwaseong & Suwon',
+    appSub: 'Local life guide & community for foreign workers',
+    proto: 'Prototype v1',
+    heroTitle: 'Essential local places near your route',
+    heroSub: 'Verified support centers, halal marts & restaurants, and foreign-friendly telecom shops in Hyangnam, Namyang, and Suwon.',
+    statHyangnam: 'Hyangnam residents',
+    statNamyang: 'Namyang residents',
+    statPlaces: 'Listed places',
+    all: 'All',
+    areas: { hyangnam: 'Hyangnam', namyang: 'Namyang', suwon: 'Suwon' },
+    cats: { halal: 'Halal & Food', support: 'Support Center', admin: 'Telecom & Gov' },
+    boardCats: { life: 'Daily Life', halal: 'Halal & Food', hospital: 'Clinic & Pharmacy', bus: 'Bus & Transit' },
+    addr: 'Address',
+    hours: 'Hours',
+    tel: 'Phone',
+    call: 'Call',
+    copyAddr: 'Copy address',
+    copied: 'Copied!',
+    infoNote: 'Please call ahead to confirm opening hours. (Stats: Hwaseong City / MOIS Nov 2025)',
+    boardTitle: 'Local Q&A Community',
+    boardSub: 'Ask about clinics, halal marts, last buses, and life tips in your language. (Saved on this device in prototype)',
+    nickPh: 'Nickname (e.g., Aziz)',
+    bodyPh: 'Write a question or share a helpful local tip.',
+    submitPost: 'Post',
+    posted: 'Post added!',
+    needBody: 'Please write something first.',
+    sample: 'Sample',
+    helpful: 'Helpful',
+    showOrig: 'Original',
+    hideOrig: 'Translated',
+    replyPh: 'Write a reply...',
+    replyBtn: 'Send',
+    replied: 'Reply added!',
+    promoTitle: 'Launch Promo Kit',
+    promoSub: 'Copy and paste these messages into Facebook groups, Telegram, or Kakao open chats to test demand first.',
+    copyMsg: 'Copy text',
+    tabInfo: 'Places',
+    tabBus: 'Buses',
+    tabBoard: 'Chat',
+    tabPromo: 'Promo',
+    busTitle: 'Hyangnam · Namyang → Suwon & Seoul Buses',
+    busSub: 'Based on Dec 2026 public timetables (departure from origin terminal).',
+    busNote: 'Times may shift with traffic or schedule updates. Check live arrivals in GBIS / Naver or Kakao Map.',
+    toSuwon: 'To Suwon',
+    toSeoul: 'To Seoul',
+    busTypeLocal: 'Local',
+    busTypeExpress: 'Express',
+    firstLast: 'First · Last',
+    headway: 'Interval',
+    via: 'Via',
+    empty: 'No items match this filter yet.',
+    deletePost: 'Delete',
+    deleted: 'Deleted.'
+  },
+  uz: {
+    appTitle: "Qo'shni Hub · Hyangnam · Namyang · Suvon",
+    appSub: "Xorijiy ishchilar uchun mahalliy ma'lumot va muloqot",
+    proto: 'Sinov v1',
+    heroTitle: 'Ish yo‘lingiz atrofidagi foydali joylar',
+    heroSub: 'Hyangnam, Namyang va Suvondagi yordam markazlari, halol do‘kon va oshxonalar hamda til biladigan aloqa do‘konlari.',
+    statHyangnam: 'Hyangnam xorijiylar',
+    statNamyang: 'Namyang xorijiylar',
+    statPlaces: 'Joylar soni',
+    all: 'Barchasi',
+    areas: { hyangnam: 'Hyangnam', namyang: 'Namyang', suwon: 'Suvon' },
+    cats: { halal: 'Halol · Ovqat', support: 'Yordam markazi', admin: 'Aloqa · Hujjat' },
+    boardCats: { life: 'Turmush', halal: 'Halol · Ovqat', hospital: 'Klinika · Dorixona', bus: 'Avtobus · Yo‘l' },
+    addr: 'Manzil',
+    hours: 'Ish vaqti',
+    tel: 'Telefon',
+    call: "Qo'ng'iroq",
+    copyAddr: 'Manzil nusxa',
+    copied: 'Nusxa olindi!',
+    infoNote: 'Borishdan oldin ish vaqtini telefon orqali tekshiring. (Statistika: Hwaseong / MOIS 2025.11)',
+    boardTitle: 'Mahalliy savol-javob taxtasi',
+    boardSub: 'Shifoxona, do‘kon, oxirgi avtobus haqida o‘z tilingizda so‘rang. (Sinov versiyasida qurilmada saqlanadi)',
+    nickPh: 'Ism (masalan: Aziz)',
+    bodyPh: 'Savolingiz yoki foydali maslahatni yozing.',
+    submitPost: 'Yuborish',
+    posted: "Xabar qo'shildi!",
+    needBody: 'Avval matn kiriting.',
+    sample: 'Namuna',
+    helpful: 'Foydali',
+    showOrig: 'Asl matn',
+    hideOrig: 'Tarjima',
+    replyPh: 'Javob yozish...',
+    replyBtn: 'Yuborish',
+    replied: "Javob qo'shildi!",
+    promoTitle: 'Reklama matnlari',
+    promoSub: 'Facebook va Telegram guruhlariga joylab, odamlar qiziqishini sinab ko‘ring.',
+    copyMsg: 'Matnni nusxalash',
+    tabInfo: 'Joylar',
+    tabBus: 'Avtobus',
+    tabBoard: 'Muloqot',
+    tabPromo: 'Reklama',
+    busTitle: 'Hyangnam · Namyang → Suvon va Seul avtobuslari',
+    busSub: '2026-yil dekabr rasmiy jadvali (boshlang‘ich bekatdan jo‘nash vaqti).',
+    busNote: 'Yo‘l tirbandligi sabab vaqt o‘zgarishi mumkin. Jonli joylashuvni GBIS / Naver Map da tekshiring.',
+    toSuwon: 'Suvon tomon',
+    toSeoul: 'Seul tomon',
+    busTypeLocal: 'Oddiy',
+    busTypeExpress: 'Tezkor',
+    firstLast: 'Birinchi · Oxirgi',
+    headway: 'Oraliq',
+    via: 'Asosiy bekatlar',
+    empty: 'Hozircha bu filtr bo‘yicha natija yo‘q.',
+    deletePost: "O'chirish",
+    deleted: "O'chirildi."
+  },
+  bn: {
+    appTitle: 'নেইবার হাব · হ্যাংনাম·নাম্যাং·সুওন',
+    appSub: 'প্রবাসী কর্মীদের জন্য স্থানীয় তথ্য ও কমিউনিটি',
+    proto: 'প্রোটোটাইপ v1',
+    heroTitle: 'আপনার রুটের আশেপাশের দরকারি সব তথ্য',
+    heroSub: 'হ্যাংনাম, নাম্যাং ও সুওনের সহায়তা কেন্দ্র, হালাল মার্ট/রেস্টুরেন্ট এবং বিদেশি-বান্ধব মোবাইল শপ এক জায়গায়।',
+    statHyangnam: 'হ্যাংনাম বিদেশি',
+    statNamyang: 'নাম্যাং বিদেশি',
+    statPlaces: 'তালিকাভুক্ত স্থান',
+    all: 'সব',
+    areas: { hyangnam: 'হ্যাংনাম', namyang: 'নাম্যাং', suwon: 'সুওন' },
+    cats: { halal: 'হালাল ও খাবার', support: 'সহায়তা কেন্দ্র', admin: 'টেলিকম ও অফিস' },
+    boardCats: { life: 'দৈনন্দিন জীবন', halal: 'হালাল ও খাবার', hospital: 'হাসপাতাল/ফার্মেসি', bus: 'বাস ও যাতায়াত' },
+    addr: 'ঠিকানা',
+    hours: 'সময়',
+    tel: 'ফোন',
+    call: 'কল করুন',
+    copyAddr: 'ঠিকানা কপি',
+    copied: 'কপি হয়েছে!',
+    infoNote: 'যাওয়ার আগে ফোনে সময় নিশ্চিত করে নিন। (তথ্য: হোয়াসং সিটি · ২০২৫.১১)',
+    boardTitle: 'স্থানীয় প্রশ্ন-উত্তর বোর্ড',
+    boardSub: 'হাসপাতাল, বাজার, শেষ বাসের সময় নিজের ভাষায় জিজ্ঞাসা করুন। (প্রোটোটাইপে এই ডিভাইসে সংরক্ষিত থাকে)',
+    nickPh: 'নাম (যেমন: রাহিম)',
+    bodyPh: 'প্রশ্ন বা দরকারি তথ্য লিখুন।',
+    submitPost: 'পোস্ট করুন',
+    posted: 'পোস্ট যুক্ত হয়েছে!',
+    needBody: 'আগে কিছু লিখুন।',
+    sample: 'নমুনা',
+    helpful: 'উপকারী',
+    showOrig: 'মূল লেখা',
+    hideOrig: 'অনুবাদ',
+    replyPh: 'মন্তব্য লিখুন...',
+    replyBtn: 'পাঠান',
+    replied: 'মন্তব্য যুক্ত হয়েছে!',
+    promoTitle: 'প্রচার বার্তা (Promo Kit)',
+    promoSub: 'ফেসবুক গ্রুপ ও টেলিগ্রামে শেয়ার করে চাহিদা যাচাই করুন।',
+    copyMsg: 'বার্তা কপি',
+    tabInfo: 'স্থান',
+    tabBus: 'বাস',
+    tabBoard: 'চ্যাট',
+    tabPromo: 'প্রচার',
+    busTitle: 'হ্যাংনাম·নাম্যাং → সুওন ও সিউল বাস',
+    busSub: 'ডিসেম্বর ২০২৬ সরকারি সময়সূচি অনুযায়ী (শুরুর স্টেশন থেকে ছাড়ার সময়)।',
+    busNote: 'ট্রাফিক বা সময় পরিবর্তনের কারণে সময় আলাদা হতে পারে। লাইভ লোকেশন GBIS/ম্যাপে দেখুন।',
+    toSuwon: 'সুওন দিকে',
+    toSeoul: 'সিউল দিকে',
+    busTypeLocal: 'সাধারণ',
+    busTypeExpress: 'এক্সপ্রেস',
+    firstLast: 'প্রথম · শেষ',
+    headway: 'ব্যবধান',
+    via: 'প্রধান স্টপ',
+    empty: 'এই ফিল্টারে কোনো তথ্য পাওয়া যায়নি।',
+    deletePost: 'মুছুন',
+    deleted: 'মুছে ফেলা হয়েছে।'
+  },
+  vi: {
+    appTitle: 'Neighbor Hub · Hyangnam · Namyang · Suwon',
+    appSub: 'Thông tin đời sống & cộng đồng cho lao động nước ngoài',
+    proto: 'Bản thử v1',
+    heroTitle: 'Địa điểm cần thiết quanh tuyến xe của bạn',
+    heroSub: 'Tổng hợp trung tâm hỗ trợ, cửa hàng halal, quán ăn và cửa hàng viễn thông hỗ trợ ngoại ngữ tại Hyangnam, Namyang, Suwon.',
+    statHyangnam: 'Cư dân Hyangnam',
+    statNamyang: 'Cư dân Namyang',
+    statPlaces: 'Địa điểm',
+    all: 'Tất cả',
+    areas: { hyangnam: 'Hyangnam', namyang: 'Namyang', suwon: 'Suwon' },
+    cats: { halal: 'Halal & Ăn uống', support: 'Trung tâm hỗ trợ', admin: 'Viễn thông & HC' },
+    boardCats: { life: 'Đời sống', halal: 'Halal & Quán ăn', hospital: 'Bệnh viện & Thuốc', bus: 'Xe buýt & Đi lại' },
+    addr: 'Địa chỉ',
+    hours: 'Giờ mở cửa',
+    tel: 'Điện thoại',
+    call: 'Gọi điện',
+    copyAddr: 'Sao chép ĐC',
+    copied: 'Đã sao chép!',
+    infoNote: 'Vui lòng gọi trước để xác nhận giờ mở cửa. (Số liệu: Hwaseong / MOIS 11/2025)',
+    boardTitle: 'Bảng hỏi đáp địa phương',
+    boardSub: 'Hỏi về bệnh viện, siêu thị, chuyến xe buýt cuối bằng ngôn ngữ của bạn. (Lưu trên thiết bị này ở bản thử)',
+    nickPh: 'Tên (vd: Minh)',
+    bodyPh: 'Nhập câu hỏi hoặc mẹo sống hữu ích.',
+    submitPost: 'Đăng bài',
+    posted: 'Đã đăng bài!',
+    needBody: 'Vui lòng nhập nội dung trước.',
+    sample: 'Mẫu',
+    helpful: 'Hữu ích',
+    showOrig: 'Bản gốc',
+    hideOrig: 'Bản dịch',
+    replyPh: 'Viết bình luận...',
+    replyBtn: 'Gửi',
+    replied: 'Đã gửi bình luận!',
+    promoTitle: 'Bộ tin nhắn quảng bá',
+    promoSub: 'Sao chép dán vào nhóm Facebook, Telegram để thử nghiệm nhu cầu.',
+    copyMsg: 'Sao chép tin',
+    tabInfo: 'Địa điểm',
+    tabBus: 'Xe buýt',
+    tabBoard: 'Cộng đồng',
+    tabPromo: 'Quảng bá',
+    busTitle: 'Xe buýt Hyangnam · Namyang → Suwon & Seoul',
+    busSub: 'Theo lịch công khai 12/2026 (giờ xuất bến đầu tuyến).',
+    busNote: 'Giờ có thể thay đổi do giao thông. Kiểm tra vị trí trực tiếp trên GBIS / Naver Map.',
+    toSuwon: 'Đi Suwon',
+    toSeoul: 'Đi Seoul',
+    busTypeLocal: 'Thường',
+    busTypeExpress: 'Cao tốc',
+    firstLast: 'Chuyến đầu · cuối',
+    headway: 'Giãn cách',
+    via: 'Qua các điểm',
+    empty: 'Chưa có mục nào khớp bộ lọc.',
+    deletePost: 'Xóa',
+    deleted: 'Đã xóa.'
+  }
+};
+
+const PLACES = [
+  {
+    id: 'hwaseong-center',
+    area: 'hyangnam',
+    cat: 'support',
+    name: {
+      ko: '화성시외국인복지센터',
+      en: 'Hwaseong Foreigners Welfare Center',
+      uz: 'Hwaseong xorijiylar yordam markazi',
+      bn: 'হোয়াসং বিদেশি কল্যাণ কেন্দ্র',
+      vi: 'Trung tâm Phúc lợi Người nước ngoài Hwaseong'
+    },
+    desc: {
+      ko: '생활·노동 고충 상담, 통역 지원, 평일·주말 한국어 교육',
+      en: 'Living & labor counseling, interpretation, Korean classes',
+      uz: 'Hayot va mehnat maslahati, tarjima, koreys tili darslari',
+      bn: 'জীবন ও শ্রম পরামর্শ, দোভাষী সহায়তা, কোরিয়ান ক্লাস',
+      vi: 'Tư vấn đời sống & lao động, phiên dịch, lớp tiếng Hàn'
+    },
+    address: '경기도 화성시 만세구 향남읍 발안공단로 92-23',
+    hours: '화–일 09:00–18:00 (월·공휴일 휴관)',
+    tel: '031-8059-1261'
+  },
+  {
+    id: 'hyangnam-halal',
+    area: 'hyangnam',
+    cat: 'halal',
+    name: {
+      ko: '할랄푸드 (향남·발안)',
+      en: 'Halal Food (Hyangnam · Baran)',
+      uz: 'Halal Food (Hyangnam · Baran)',
+      bn: 'হালাল ফুড (হ্যাংনাম · বারান)',
+      vi: 'Halal Food (Hyangnam · Baran)'
+    },
+    desc: {
+      ko: '향남읍 3.1만세로 인근 할랄 식료품 매장',
+      en: 'Halal grocery store near 3.1manse-ro, Hyangnam',
+      uz: 'Hyangnam 3.1manse-ro yaqinidagi halol oziq-ovqat do‘koni',
+      bn: 'হ্যাংনামের ৩.১ মানসেরো এলাকার হালাল মুদি দোকান',
+      vi: 'Cửa hàng thực phẩm Halal khu vực 3.1manse-ro, Hyangnam'
+    },
+    address: '경기도 화성시 만세구 향남읍 3.1만세로 1124',
+    hours: '방문 전 전화 확인',
+    tel: '031-354-9297'
+  },
+  {
+    id: 'hyangnam-lgu',
+    area: 'hyangnam',
+    cat: 'admin',
+    name: {
+      ko: 'LGU+ 글로벌 텔레콤 센터 발안점',
+      en: 'LGU+ Global Telecom Center (Baran)',
+      uz: 'LGU+ Global Telecom Center (Baran)',
+      bn: 'LGU+ গ্লোবাল টেলিকম সেন্টার (বারান)',
+      vi: 'LGU+ Global Telecom Center (Baran)'
+    },
+    desc: {
+      ko: '외국어 상담·개통 지원 가능한 통신 매장',
+      en: 'Mobile plan & SIM shop with foreign language support',
+      uz: 'Xorijiy tillarda xizmat ko‘rsatuvchi mobil aloqa do‘koni',
+      bn: 'বিদেশি ভাষায় সিম ও মোবাইল প্ল্যান সহায়তা',
+      vi: 'Cửa hàng di động có hỗ trợ ngôn ngữ nước ngoài'
+    },
+    address: '경기도 화성시 만세구 향남읍 3.1만세로 1106',
+    hours: '매일 10:00–20:00',
+    tel: '070-7555-2093'
+  },
+  {
+    id: 'alsaba-namyang',
+    area: 'namyang',
+    cat: 'halal',
+    name: {
+      ko: '알사바할랄마트',
+      en: 'Al Saba Halal Mart',
+      uz: 'Al Saba Halal Mart',
+      bn: 'আল সাবা হালাল মার্ট',
+      vi: 'Al Saba Halal Mart'
+    },
+    desc: {
+      ko: '남양시장로 1층 할랄·수입 식료품 마트',
+      en: 'Halal & imported grocery mart on Namyangsijang-ro (1F)',
+      uz: 'Namyang bozor ko‘chasidagi halol oziq-ovqat do‘koni (1-qavat)',
+      bn: 'নাম্যাং মার্কেট রোডের ১ম তলায় হালাল গ্রোসারি শপ',
+      vi: 'Siêu thị thực phẩm halal & nhập khẩu tại chợ Namyang (tầng 1)'
+    },
+    address: '경기도 화성시 만세구 남양읍 남양시장로 79 (1층)',
+    hours: '방문 전 확인',
+    tel: ''
+  },
+  {
+    id: 'halal-bazaar-namyang',
+    area: 'namyang',
+    cat: 'halal',
+    name: {
+      ko: '할랄바자르',
+      en: 'Halal Bazaar',
+      uz: 'Halal Bazaar',
+      bn: 'হালাল বাজার',
+      vi: 'Halal Bazaar'
+    },
+    desc: {
+      ko: '남양빌딩 1층 할랄 식료품·향신료 슈퍼마켓',
+      en: 'Halal grocery & spice supermarket (Namyang Bldg 1F)',
+      uz: 'Namyang binosi 1-qavatidagi halol va ziravorlar do‘koni',
+      bn: 'নাম্যাং বিল্ডিং ১ম তলায় হালাল খাবার ও মসলার দোকান',
+      vi: 'Siêu thị halal & gia vị (Tòa Namyang tầng 1)'
+    },
+    address: '경기도 화성시 만세구 남양읍 남양시장로66번길 10-1 (1층)',
+    hours: '방문 전 확인',
+    tel: ''
+  },
+  {
+    id: 'hwaseong-cityhall',
+    area: 'namyang',
+    cat: 'admin',
+    name: {
+      ko: '화성특례시청 이주민지원과',
+      en: 'Hwaseong City Hall Migrant Support Div.',
+      uz: 'Hwaseong shahar hokimiyati migrantlar bo‘limi',
+      bn: 'হোয়াসং সিটি হল অভিবাসী সহায়তা বিভাগ',
+      vi: 'Phòng Hỗ trợ Người nhập cư TP Hwaseong'
+    },
+    desc: {
+      ko: '지역 외국인주민 지원 정책·민원 안내',
+      en: 'Local migrant support programs & civil inquiries',
+      uz: 'Xorijiy fuqarolarni qo‘llab-quvvatlash dasturlari',
+      bn: 'স্থানীয় অভিবাসী সহায়তা কার্যক্রম ও তথ্য',
+      vi: 'Chính sách & hướng dẫn thủ tục cho cư dân nước ngoài'
+    },
+    address: '경기도 화성시 만세구 남양읍 시청로 159',
+    hours: '평일 08:30–18:30',
+    tel: '031-5189-7101'
+  },
+  {
+    id: 'suwon-center',
+    area: 'suwon',
+    cat: 'support',
+    name: {
+      ko: '수원시외국인복지센터',
+      en: 'Suwon Foreigners Welfare Center',
+      uz: 'Suvon xorijiylar yordam markazi',
+      bn: 'সুওন বিদেশি কল্যাণ কেন্দ্র',
+      vi: 'Trung tâm Phúc lợi Người nước ngoài Suwon'
+    },
+    desc: {
+      ko: '근로·체류 상담, 통번역, 한국어교육, 사회통합프로그램',
+      en: 'Labor/visa counseling, translation, Korean & KIIP classes',
+      uz: 'Mehnat va viza maslahati, tarjima, koreys tili darslari',
+      bn: 'শ্রম/ভিসা পরামর্শ, অনুবাদ ও কোরিয়ান শিক্ষা',
+      vi: 'Tư vấn lao động/visa, phiên dịch, học tiếng Hàn & KIIP'
+    },
+    address: '경기도 수원시 팔달구 중부대로 43 실로암메디컬빌딩 7–8층',
+    hours: '방문 전 전화 확인',
+    tel: '031-223-0075'
+  },
+  {
+    id: 'suwon-foodland',
+    area: 'suwon',
+    cat: 'halal',
+    name: {
+      ko: '수원다문화푸드랜드',
+      en: 'Suwon Multicultural Foodland',
+      uz: 'Suvon ko‘p madaniyatli ovqat ko‘chasi',
+      bn: 'সুওন মাল্টিকালচারাল ফুডল্যান্ড',
+      vi: 'Phố ẩm thực đa văn hóa Suwon'
+    },
+    desc: {
+      ko: '수원역전시장 내 우즈베크·태국·베트남 등 다국적 먹거리 골목',
+      en: 'Uzbek, Thai, Vietnamese & more eateries at Suwon Station Market',
+      uz: 'Suvon vokzal bozoridagi o‘zbek, tay, vyetnam oshxonalari',
+      bn: 'সুওন স্টেশন মার্কেটে বিভিন্ন দেশের খাবারের গলি',
+      vi: 'Khu ẩm thực Uzbekistan, Thái, Việt tại chợ ga Suwon'
+    },
+    address: '경기도 수원시 팔달구 매산로 2-10',
+    hours: '매장별 상이',
+    tel: '031-256-5019'
+  },
+  {
+    id: 'suwon-kebab',
+    area: 'suwon',
+    cat: 'halal',
+    name: {
+      ko: '터키케밥하우스 (수원역)',
+      en: 'Turkish Kebab House (Suwon Station)',
+      uz: 'Turk Kebab House (Suvon vokzali)',
+      bn: 'টার্কিশ কাবাব হাউস (সুওন স্টেশন)',
+      vi: 'Turkish Kebab House (Ga Suwon)'
+    },
+    desc: {
+      ko: '수원역 인근 케밥 전문점',
+      en: 'Kebab restaurant near Suwon Station',
+      uz: 'Suvon vokzali yaqinidagi kebab oshxonasi',
+      bn: 'সুওন স্টেশনের কাছে কাবাব রেস্টুরেন্ট',
+      vi: 'Quán kebab gần ga Suwon'
+    },
+    address: '경기도 수원시 팔달구 매산로1가 58-1',
+    hours: '매일 11:00–22:00',
+    tel: '031-248-1090'
+  },
+  {
+    id: 'suwon-tashkent',
+    area: 'suwon',
+    cat: 'halal',
+    name: {
+      ko: '타슈켄트 우즈베크 레스토랑',
+      en: 'Tashkent Uzbek Restaurant',
+      uz: 'Toshkent o‘zbek restorani',
+      bn: 'তাসখন্দ উজবেক রেস্টুরেন্ট',
+      vi: 'Nhà hàng Uzbekistan Tashkent'
+    },
+    desc: {
+      ko: '수원역 매산로1가 우즈베키스탄 전통 음식점',
+      en: 'Traditional Uzbek restaurant near Suwon Station',
+      uz: 'Suvon vokzalidagi milliy o‘zbek taomlari restorani',
+      bn: 'সুওন স্টেশনের কাছে উজবেক ঐতিহ্যবাহী খাবার',
+      vi: 'Nhà hàng món ăn truyền thống Uzbekistan gần ga Suwon'
+    },
+    address: '경기도 수원시 팔달구 매산로1가 57-3',
+    hours: '방문 전 전화 확인',
+    tel: '010-7118-4012'
+  }
+];
+
+const SAMPLE_POSTS = [
+  {
+    id: 'sample-1',
+    sample: true,
+    area: 'hyangnam',
+    cat: 'hospital',
+    author: 'Aziz',
+    time: '예시 · 2h',
+    origLang: 'uz',
+    text: {
+      ko: '향남 발안 쪽에 일요일에도 여는 내과나 약국 아시는 분 계신가요? 감기 기운이 있어서요.',
+      en: 'Anyone know a clinic or pharmacy open on Sunday near Baran, Hyangnam? I have a cold.',
+      uz: 'Hyangnam Baran atrofida yakshanba kuni ishlaydigan klinika yoki dorixona bilasizmi? Shamollab qoldim.',
+      bn: 'হ্যাংনাম বারান এলাকায় রবিবার খোলা থাকে এমন ক্লিনিক বা ফার্মেসি কেউ জানেন?',
+      vi: 'Có ai biết phòng khám hay hiệu thuốc nào mở cửa Chủ nhật ở Baran, Hyangnam không?'
+    },
+    replies: [
+      {
+        author: '운영자',
+        time: '예시',
+        text: {
+          ko: '정확한 일요일 영업 병원은 매주 바뀔 수 있어서, 곧 휴일지킴이 약국·병원 리스트도 여기에 정리해 올릴게요!',
+          en: 'Holiday clinics change weekly — we will add the live Sunday pharmacy/clinic list here soon!',
+          uz: 'Yakshanba ishlaydigan dorixona ro‘yxatini tez orada shu yerga qo‘shamiz!',
+          bn: 'শীঘ্রই এখানে রবিবারের ফার্মেসি ও ক্লিনিকের তালিকা যোগ করা হবে!',
+          vi: 'Chúng tôi sẽ sớm cập nhật danh sách phòng khám & hiệu thuốc mở Chủ nhật tại đây!'
+        }
+      }
+    ]
+  },
+  {
+    id: 'sample-2',
+    sample: true,
+    area: 'namyang',
+    cat: 'halal',
+    author: 'Rahim',
+    time: '예시 · 5h',
+    origLang: 'bn',
+    text: {
+      ko: '남양시장 근처 알사바할랄마트랑 할랄바자르 둘 다 양고기·향신료 팔아요? 퇴근하고 8시쯤 가려는데 열려 있을까요?',
+      en: 'Do Al Saba Halal Mart and Halal Bazaar in Namyang sell lamb and spices? Are they open around 8 PM after work?',
+      uz: 'Namyangdagi Al Saba va Halal Bazaarda qo‘y go‘shti va ziravorlar bormi? Kechki 8 da ochiq bo‘ladimi?',
+      bn: 'নাম্যাংয়ের আল সাবা ও হালাল বাজারে কি খাসির মাংস ও মসলা পাওয়া যায়? রাত ৮টার দিকে খোলা থাকে?',
+      vi: 'Al Saba và Halal Bazaar ở Namyang có bán thịt cừu và gia vị không? Khoảng 8 giờ tối có mở không?'
+    },
+    replies: []
+  },
+  {
+    id: 'sample-3',
+    sample: true,
+    area: 'suwon',
+    cat: 'bus',
+    author: 'Minh',
+    time: '예시 · 1d',
+    origLang: 'vi',
+    text: {
+      ko: '향남에서 수원역으로 가는 주말 막차 시간 잘 아시는 분? 야근 끝나고 다문화푸드랜드 가려고요.',
+      en: 'Does anyone know the weekend last bus time from Hyangnam to Suwon Station?',
+      uz: 'Hyangnamdan Suvon vokzaliga boradigan oxirgi avtobus soat nechada?',
+      bn: 'হ্যাংনাম থেকে সুওন স্টেশনে যাওয়ার শেষ বাস কখন?',
+      vi: 'Có ai biết chuyến xe buýt cuối từ Hyangnam đi ga Suwon vào cuối tuần không?'
+    },
+    replies: []
+  }
+];
+
+const PROMO_ITEMS = [
+  {
+    id: 'promo-ko',
+    title: '🇰🇷 한국어 · 운영자 안내용',
+    body: '안녕하세요! 향남·남양·수원 공단 노선을 다니는 버스 기사입니다.\n외국인 근로자분들이 자주 찾으시는 할랄 마트·식당, 지원센터, 외국어 통신 매장, 병원/막차 정보를 한곳에 모은 무료 웹페이지를 준비 중입니다.\n설치 없이 링크로 바로 열리니 필요하신 정보나 불편한 점 편하게 남겨 주세요!'
+  },
+  {
+    id: 'promo-en',
+    title: '🌍 English (Facebook / Telegram)',
+    body: 'Hi neighbors in Hyangnam, Namyang & Suwon! 👋\nI drive a local city bus route here and made a free mobile guide for foreign workers — halal marts & restaurants, welfare centers, foreign-friendly mobile shops, and a Q&A board.\nNo app download needed. Tell us what clinic, bus, or life info you need most!'
+  },
+  {
+    id: 'promo-uz',
+    title: "🇺🇿 O'zbekcha (Telegram / Facebook)",
+    body: "Assalomu alaykum, Hyangnam, Namyang va Suvondagi yurtdoshlar!\nShu yo'nalishdagi avtobus haydovchisiman. Sizlar uchun halol do'konlar, oshxonalar, yordam markazlari va savol-javob sahifasini bepul tayyorlayapman.\nIlova yuklash shart emas! Qaysi ma'lumot (shifoxona, dorixona, avtobus vaqti) eng kerakligini yozib qoldiring."
+  },
+  {
+    id: 'promo-bn',
+    title: '🇧🇩 বাংলা (Facebook / WhatsApp)',
+    body: 'আসসালামু আলাইকুম, হ্যাংনাম·নাম্যাং·সুওনের ভাইয়েরা!\nআমি এই রুটের একজন লোকাল বাস ড্রাইভার। প্রবাসী কর্মীদের জন্য হালাল দোকান, রেস্টুরেন্ট, সহায়তা কেন্দ্র ও প্রশ্ন-উত্তরের একটি ফ্রি ওয়েব গাইড তৈরি করছি।\nঅ্যাপ ডাউনলোড করার দরকার নেই। আপনাদের কোন তথ্য (হাসপাতাল, বাসের সময়, বাজার) বেশি দরকার জানাবেন!'
+  },
+  {
+    id: 'promo-vi',
+    title: '🇻🇳 Tiếng Việt (Facebook / Zalo)',
+    body: 'Xin chào cộng đồng tại Hyangnam, Namyang & Suwon!\nTôi là tài xế xe buýt tuyến này và đang làm một trang web miễn phí tổng hợp trung tâm hỗ trợ, cửa hàng thực phẩm, viễn thông và bảng hỏi đáp địa phương.\nKhông cần tải app! Bạn cần thêm thông tin gì (bệnh viện, hiệu thuốc, giờ xe buýt) hãy bình luận nhé!'
+  }
+];
+
+const BUSES = [
+  {
+    num: '35',
+    type: 'local',
+    from: 'hyangnam',
+    to: 'suwon',
+    route: {
+      ko: '향남택지지구 ↔ 수원역 ↔ 경기대정문',
+      en: 'Hyangnam ↔ Suwon Station ↔ Kyonggi Univ.',
+      uz: 'Hyangnam ↔ Suvon vokzali ↔ Kyonggi Univ.',
+      bn: 'হ্যাংনাম ↔ সুওন স্টেশন ↔ কিয়ংগি ইউনিভ.',
+      vi: 'Hyangnam ↔ Ga Suwon ↔ ĐH Kyonggi'
+    },
+    via: '향남홈플러스 · 발안초 · 해병대사령부 · 봉담 · 고색역 · 수원역 · 팔달문',
+    timesA: '경기대 출발 04:40 – 22:45',
+    timesB: '향남(6단지) 06:10 – 00:00',
+    headway: '평일 11–14분 · 주말 12–15분'
+  },
+  {
+    num: '9802',
+    type: 'express',
+    from: 'hyangnam',
+    to: 'suwon',
+    route: {
+      ko: '조암·발안·향남 ↔ 수원역',
+      en: 'Joam · Baran · Hyangnam ↔ Suwon Station',
+      uz: 'Joam · Baran · Hyangnam ↔ Suvon vokzali',
+      bn: 'জোয়াম · বারান · হ্যাংনাম ↔ সুওন স্টেশন',
+      vi: 'Joam · Baran · Hyangnam ↔ Ga Suwon'
+    },
+    via: '조암 · 발안 · 향남환승터미널 · 만세구청 · 봉담 · 오목천역 · 고색역 · 수원역',
+    timesA: '수원역 05:00 – 23:00',
+    timesB: '조암 06:10 – 00:10',
+    headway: '약 25–35분'
+  },
+  {
+    num: '8155',
+    type: 'express',
+    from: 'hyangnam',
+    to: 'seoul',
+    route: {
+      ko: '조암·발안·향남 ↔ 사당역 (2·4호선)',
+      en: 'Joam · Baran · Hyangnam ↔ Sadang Sta. (Line 2·4)',
+      uz: 'Joam · Baran · Hyangnam ↔ Sadang st. (2·4-liniya)',
+      bn: 'জোয়াম · বারান · হ্যাংনাম ↔ সাদাং স্টেশন',
+      vi: 'Joam · Baran · Hyangnam ↔ Ga Sadang (tuyến 2·4)'
+    },
+    via: '조암 · 발안초 · 향남환승터미널 · 화성종합경기타운 · 봉담 · 의왕TG · 남태령 · 사당역',
+    timesA: '조암 05:00 – 22:00',
+    timesB: '사당역 06:20 – 23:30',
+    headway: '평일 15–30분 · 주말 20–30분'
+  },
+  {
+    num: '8156',
+    type: 'express',
+    from: 'hyangnam',
+    to: 'seoul',
+    route: {
+      ko: '향남2지구·터미널 ↔ 사당역 (2·4호선)',
+      en: 'Hyangnam 2 · Terminal ↔ Sadang Sta. (Line 2·4)',
+      uz: 'Hyangnam 2 · Terminal ↔ Sadang st. (2·4-liniya)',
+      bn: 'হ্যাংনাম ২ · টার্মিনাল ↔ সাদাং স্টেশন',
+      vi: 'Hyangnam 2 · Bến xe ↔ Ga Sadang (tuyến 2·4)'
+    },
+    via: '제약공단 · 향남18/16/13단지 · 홈플러스 · 향남환승터미널 · 봉담 · 의왕TG · 사당역',
+    timesA: '제약공단 05:15 – 22:50',
+    timesB: '사당역 06:30 – 00:00',
+    headway: '평일 30–40분 · 주말 35–50분'
+  },
+  {
+    num: 'G8157',
+    type: 'express',
+    from: 'hyangnam',
+    to: 'seoul',
+    route: {
+      ko: '향남 ↔ 서초·교대·양재역',
+      en: 'Hyangnam ↔ Seocho · Gyodae · Yangjae Sta.',
+      uz: 'Hyangnam ↔ Seocho · Gyodae · Yangjae st.',
+      bn: 'হ্যাংনাম ↔ সিওচো · গিয়োদে · ইয়াংজে',
+      vi: 'Hyangnam ↔ Seocho · Gyodae · Yangjae'
+    },
+    via: '향남주공18단지 · 롯데시네마 · 홈플러스 · 향남환승터미널 · 장안대 · 봉담 · 서초·교대·양재',
+    timesA: '향남(18단지) 05:30 – 22:30',
+    timesB: '양재 회차 (약 30–40분 간격)',
+    headway: '약 30–40분'
+  },
+  {
+    num: '1004',
+    type: 'local',
+    from: 'namyang',
+    to: 'suwon',
+    route: {
+      ko: '제부도·마도·남양 ↔ 수원역',
+      en: 'Jebudo · Mado · Namyang ↔ Suwon Station',
+      uz: 'Jebudo · Mado · Namyang ↔ Suvon vokzali',
+      bn: 'জেবুদো · মাদো · নাম্যাং ↔ সুওন স্টেশন',
+      vi: 'Jebudo · Mado · Namyang ↔ Ga Suwon'
+    },
+    via: '제부도입구 · 서신 · 사강 · 마도 · 남양사거리 · 남양읍 · 오목천동 · 고색역 · 수원역(4번)',
+    timesA: '제부도입구 04:10 – 21:40',
+    timesB: '수원역 05:30 – 23:00',
+    headway: '약 25–40분'
+  },
+  {
+    num: '400',
+    type: 'local',
+    from: 'namyang',
+    to: 'suwon',
+    route: {
+      ko: '궁평항·마도·남양 ↔ 수원역 ↔ 광교',
+      en: 'Gungpyeong · Mado · Namyang ↔ Suwon Sta. ↔ Gwanggyo',
+      uz: 'Gungpyeong · Mado · Namyang ↔ Suvon ↔ Gwanggyo',
+      bn: 'গুংপিয়ং · মাদো · নাম্যাং ↔ সুওন ↔ গোয়াংগিয়ো',
+      vi: 'Gungpyeong · Mado · Namyang ↔ Suwon ↔ Gwanggyo'
+    },
+    via: '궁평항 · 서신 · 사강 · 마도 · 남양사거리 · 비봉 · 어천역 · 고색역 · 수원역 · 팔달문 · 광교',
+    timesA: '동부차고지 04:30 – 23:00',
+    timesB: '궁평항 06:30 – 23:50',
+    headway: '약 20–50분'
+  },
+  {
+    num: '1008',
+    type: 'express',
+    from: 'namyang',
+    to: 'seoul',
+    route: {
+      ko: '현대연구소·남양 ↔ 사당역 (2·4호선)',
+      en: 'Hyundai R&D · Namyang ↔ Sadang Sta. (Line 2·4)',
+      uz: 'Hyundai R&D · Namyang ↔ Sadang st. (2·4-liniya)',
+      bn: 'হুন্দাই R&D · নাম্যাং ↔ সাদাং স্টেশন',
+      vi: 'Hyundai R&D · Namyang ↔ Ga Sadang (tuyến 2·4)'
+    },
+    via: '현대기아연구소 · 화성시청 · 남양뉴타운 · 남양사거리 · 비봉 · 의왕TG · 남태령 · 사당역',
+    timesA: '현대연구소 04:50 – 22:40',
+    timesB: '사당역 회차 (약 30–40분 간격)',
+    headway: '약 30–40분'
+  },
+  {
+    num: 'G1003',
+    type: 'express',
+    from: 'namyang',
+    to: 'seoul',
+    route: {
+      ko: '현대연구소·남양 ↔ 서초·교대·양재역',
+      en: 'Hyundai R&D · Namyang ↔ Seocho · Gyodae · Yangjae',
+      uz: 'Hyundai R&D · Namyang ↔ Seocho · Gyodae · Yangjae',
+      bn: 'হুন্দাই R&D · নাম্যাং ↔ সিওচো · গিয়োদে · ইয়াংজে',
+      vi: 'Hyundai R&D · Namyang ↔ Seocho · Gyodae · Yangjae'
+    },
+    via: '현대기아연구소 · 화성시청 · 남양뉴타운 · 의왕TG · 서초역 · 교대역 · 양재역 · 양재꽃시장',
+    timesA: '현대연구소 05:30 – 22:30',
+    timesB: '양재역 06:50 – 23:50',
+    headway: '약 20–40분'
+  },
+  {
+    num: '1002',
+    type: 'express',
+    from: 'namyang',
+    to: 'seoul',
+    route: {
+      ko: '전곡항·마도·남양 ↔ 사당역 (2·4호선)',
+      en: 'Jeongok · Mado · Namyang ↔ Sadang Sta. (Line 2·4)',
+      uz: 'Jeongok · Mado · Namyang ↔ Sadang st. (2·4-liniya)',
+      bn: 'জিওংগোক · মাদো · নাম্যাং ↔ সাদাং স্টেশন',
+      vi: 'Jeongok · Mado · Namyang ↔ Ga Sadang (tuyến 2·4)'
+    },
+    via: '전곡항 · 제부도입구 · 서신 · 사강 · 마도 · 남양 · 의왕TG · 사당역',
+    timesA: '전곡항 04:30 – 21:10',
+    timesB: '사당역 06:10 – 22:50',
+    headway: '약 30–70분'
+  }
+];
+
+let state = {
+  lang: sessionStorage.getItem('nh:lang') || 'ko',
+  tab: sessionStorage.getItem('nh:tab') || 'info',
+  area: 'all',
+  cat: 'all',
+  busFrom: 'all',
+  busTo: 'all',
+  boardArea: 'all',
+  showOrig: {}
+};
+
+function t() { return UI[state.lang] || UI.ko; }
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => el.classList.remove('show'), 1800);
+}
+
+function getUserPosts() {
+  const out = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith('nh:post:')) {
+      try { out.push(JSON.parse(localStorage.getItem(k))); } catch(e) {}
+    }
+  }
+  out.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  return out;
+}
+
+function getReplies(postId) {
+  const out = [];
+  const prefix = `nh:reply:${postId}:`;
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith(prefix)) {
+      try { out.push(JSON.parse(localStorage.getItem(k))); } catch(e) {}
+    }
+  }
+  out.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  return out;
+}
+
+function isLiked(postId) {
+  return localStorage.getItem(`nh:like:${postId}`) === '1';
+}
+
+function esc(s) {
+  return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+function renderLangs() {
+  const el = document.getElementById('lang-strip');
+  el.innerHTML = LANGS.map(l =>
+    `<button type="button" class="lang-chip ${state.lang===l.id?'active':''}" data-lang="${l.id}">${l.label}</button>`
+  ).join('');
+  el.querySelectorAll('button').forEach(btn => {
+    btn.onclick = () => {
+      state.lang = btn.dataset.lang;
+      sessionStorage.setItem('nh:lang', state.lang);
+      renderAll();
+    };
+  });
+}
+
+function renderText() {
+  const u = t();
+  document.getElementById('t-app-title').textContent = u.appTitle;
+  document.getElementById('t-app-sub').textContent = u.appSub;
+  document.getElementById('t-proto').textContent = u.proto;
+  document.getElementById('t-hero-title').textContent = u.heroTitle;
+  document.getElementById('t-hero-sub').textContent = u.heroSub;
+  document.getElementById('t-stat-hyangnam').textContent = u.statHyangnam;
+  document.getElementById('t-stat-namyang').textContent = u.statNamyang;
+  document.getElementById('t-stat-places').textContent = u.statPlaces;
+  document.getElementById('t-info-note').textContent = u.infoNote;
+  document.getElementById('t-board-title').textContent = u.boardTitle;
+  document.getElementById('t-board-sub').textContent = u.boardSub;
+  document.getElementById('post-author').placeholder = u.nickPh;
+  document.getElementById('post-body').placeholder = u.bodyPh;
+  document.getElementById('btn-submit-post').textContent = u.submitPost;
+  document.getElementById('t-promo-title').textContent = u.promoTitle;
+  document.getElementById('t-promo-sub').textContent = u.promoSub;
+  document.getElementById('tab-info').textContent = u.tabInfo;
+  document.getElementById('tab-bus').textContent = u.tabBus;
+  document.getElementById('tab-board').textContent = u.tabBoard;
+  document.getElementById('tab-promo').textContent = u.tabPromo;
+  document.getElementById('t-bus-title').textContent = u.busTitle;
+  document.getElementById('t-bus-sub').textContent = u.busSub;
+  document.getElementById('t-bus-note').textContent = u.busNote;
+
+  // Update selects
+  const areaSel = document.getElementById('post-area');
+  const prevArea = areaSel.value;
+  areaSel.innerHTML = ['hyangnam','namyang','suwon'].map(k => `<option value="${k}">${u.areas[k]}</option>`).join('');
+  areaSel.value = prevArea || 'hyangnam';
+
+  const catSel = document.getElementById('post-cat');
+  const prevCat = catSel.value;
+  catSel.innerHTML = ['life','halal','hospital','bus'].map(k => `<option value="${k}">${u.boardCats[k]}</option>`).join('');
+  catSel.value = prevCat || 'life';
+}
+
+function renderFilters() {
+  const u = t();
+  const areaStrip = document.getElementById('area-strip');
+  areaStrip.innerHTML = ['all','hyangnam','namyang','suwon'].map(a =>
+    `<button type="button" class="chip ${state.area===a?'active':''}" data-area="${a}">${a==='all'?u.all:u.areas[a]}</button>`
+  ).join('');
+  areaStrip.querySelectorAll('button').forEach(b => b.onclick = () => {
+    state.area = b.dataset.area;
+    renderFilters();
+    renderPlaces();
+  });
+
+  const catStrip = document.getElementById('cat-strip');
+  catStrip.innerHTML = ['all','halal','support','admin'].map(c =>
+    `<button type="button" class="chip sub ${state.cat===c?'active':''}" data-cat="${c}">${c==='all'?u.all:u.cats[c]}</button>`
+  ).join('');
+  catStrip.querySelectorAll('button').forEach(b => b.onclick = () => {
+    state.cat = b.dataset.cat;
+    renderFilters();
+    renderPlaces();
+  });
+
+  const bAreaStrip = document.getElementById('board-area-strip');
+  bAreaStrip.innerHTML = ['all','hyangnam','namyang','suwon'].map(a =>
+    `<button type="button" class="chip ${state.boardArea===a?'active':''}" data-barea="${a}">${a==='all'?u.all:u.areas[a]}</button>`
+  ).join('');
+  bAreaStrip.querySelectorAll('button').forEach(b => b.onclick = () => {
+    state.boardArea = b.dataset.barea;
+    renderFilters();
+    renderPosts();
+  });
+
+  const busFromStrip = document.getElementById('bus-from-strip');
+  busFromStrip.innerHTML = ['all','hyangnam','namyang'].map(a =>
+    `<button type="button" class="chip ${state.busFrom===a?'active':''}" data-bfrom="${a}">${a==='all'?u.all:u.areas[a]}</button>`
+  ).join('');
+  busFromStrip.querySelectorAll('button').forEach(b => b.onclick = () => {
+    state.busFrom = b.dataset.bfrom;
+    renderFilters();
+    renderBuses();
+  });
+
+  const busToStrip = document.getElementById('bus-to-strip');
+  busToStrip.innerHTML = [
+    { id: 'all', label: u.all },
+    { id: 'suwon', label: u.toSuwon },
+    { id: 'seoul', label: u.toSeoul }
+  ].map(x =>
+    `<button type="button" class="chip sub ${state.busTo===x.id?'active':''}" data-bto="${x.id}">${x.label}</button>`
+  ).join('');
+  busToStrip.querySelectorAll('button').forEach(b => b.onclick = () => {
+    state.busTo = b.dataset.bto;
+    renderFilters();
+    renderBuses();
+  });
+}
+
+function renderBuses() {
+  const u = t();
+  const items = BUSES.filter(b =>
+    (state.busFrom === 'all' || b.from === state.busFrom) &&
+    (state.busTo === 'all' || b.to === state.busTo)
+  );
+  const el = document.getElementById('bus-list');
+  if (!items.length) {
+    el.innerHTML = `<div class="empty">${u.empty}</div>`;
+    return;
+  }
+  el.innerHTML = items.map(b => `
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="bus-num ${b.type==='express'?'red':''}">${esc(b.num)}</span>
+            <span class="tag area">${u.areas[b.from]}</span>
+            <span class="tag">${b.type==='express'?u.busTypeExpress:u.busTypeLocal}</span>
+          </div>
+          <h3 class="card-title" style="margin-top:8px">${esc(b.route[state.lang] || b.route.ko)}</h3>
+        </div>
+      </div>
+      <div class="bus-times">
+        <div><span>${u.firstLast}</span><b>${esc(b.timesA)}</b><b>${esc(b.timesB)}</b></div>
+        <div><span>${u.headway}</span><b>${esc(b.headway)}</b></div>
+      </div>
+      <div class="info-lines selectable">
+        <div><strong>${u.via}</strong>${esc(b.via)}</div>
+      </div>
+    </article>
+  `).join('');
+}
+
+function renderPlaces() {
+  const u = t();
+  const items = PLACES.filter(p =>
+    (state.area === 'all' || p.area === state.area) &&
+    (state.cat === 'all' || p.cat === state.cat)
+  );
+  const el = document.getElementById('places-list');
+  if (!items.length) {
+    el.innerHTML = `<div class="empty">${u.empty}</div>`;
+    return;
+  }
+  el.innerHTML = items.map(p => {
+    const catCls = p.cat === 'halal' ? 'cat-halal' : p.cat === 'support' ? 'cat-support' : 'cat-admin';
+    return `<article class="card">
+      <div class="card-head">
+        <div>
+          <h3 class="card-title">${esc(p.name[state.lang] || p.name.ko)}</h3>
+          <div class="card-meta">
+            <span class="tag area">${u.areas[p.area]}</span>
+            <span class="tag ${catCls}">${u.cats[p.cat]}</span>
+          </div>
+        </div>
+      </div>
+      <p class="card-desc">${esc(p.desc[state.lang] || p.desc.ko)}</p>
+      <div class="info-lines selectable">
+        <div><strong>${u.addr}</strong>${esc(p.address)}</div>
+        <div><strong>${u.hours}</strong>${esc(p.hours)}</div>
+        ${p.tel ? `<div><strong>${u.tel}</strong>${esc(p.tel)}</div>` : ''}
+      </div>
+      ${p.tel ? `<div class="card-actions"><a class="btn primary" href="tel:${esc(p.tel.replace(/[^0-9]/g,''))}">${u.call}</a></div>` : ''}
+    </article>`;
+  }).join('');
+}
+
+function renderPosts() {
+  const u = t();
+  const userPosts = getUserPosts();
+  const allPosts = [...userPosts, ...SAMPLE_POSTS].filter(p =>
+    state.boardArea === 'all' || p.area === state.boardArea
+  );
+  const el = document.getElementById('posts-list');
+  if (!allPosts.length) {
+    el.innerHTML = `<div class="empty">${u.empty}</div>`;
+    return;
+  }
+  el.innerHTML = allPosts.map(p => {
+    const liked = isLiked(p.id);
+    const showOrig = !!state.showOrig[p.id];
+    const bodyText = p.sample
+      ? (showOrig ? p.text[p.origLang] : (p.text[state.lang] || p.text.ko))
+      : p.body;
+    const savedReplies = getReplies(p.id);
+    const allReplies = [...(p.replies || []), ...savedReplies];
+
+    return `<article class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-meta" style="margin-top:0">
+            <span class="tag area">${u.areas[p.area] || p.area}</span>
+            <span class="tag">${u.boardCats[p.cat] || p.cat}</span>
+            ${p.sample ? `<span class="tag sample">${u.sample}</span>` : ''}
+          </div>
+          <div class="info-lines" style="margin-top:6px">
+            <div><strong>${esc(p.author || '익명')}</strong>${esc(p.time || '')}</div>
+          </div>
+        </div>
+        ${!p.sample ? `<button class="btn small" type="button" data-del="${esc(p.id)}">${u.deletePost}</button>` : ''}
+      </div>
+      <p class="card-desc">${esc(bodyText)}</p>
+      <div class="card-actions" style="justify-content:flex-start">
+        <button class="btn small ${liked?'liked':''}" type="button" data-like="${esc(p.id)}">${u.helpful}${liked ? ' ✓' : ''}</button>
+        ${p.sample && p.origLang !== state.lang ? `<button class="btn small" type="button" data-orig="${esc(p.id)}">${showOrig ? u.hideOrig : u.showOrig}</button>` : ''}
+      </div>
+      ${allReplies.length ? `<div class="replies">
+        ${allReplies.map(r => {
+          const rt = r.text ? (r.text[state.lang] || r.text.ko) : r.body;
+          return `<div class="reply-item"><span class="reply-author">${esc(r.author)}</span>${esc(rt)}<span class="reply-time">${esc(r.time || '')}</span></div>`;
+        }).join('')}
+      </div>` : ''}
+      <form class="reply-form" data-rform="${esc(p.id)}">
+        <input class="field" placeholder="${esc(u.replyPh)}" required>
+        <button class="btn primary small" type="submit">${u.replyBtn}</button>
+      </form>
+    </article>`;
+  }).join('');
+
+  el.querySelectorAll('[data-like]').forEach(btn => {
+    btn.onclick = () => {
+      const id = btn.dataset.like;
+      const next = isLiked(id) ? '0' : '1';
+      localStorage.setItem(`nh:like:${id}`, next);
+      renderPosts();
+    };
+  });
+  el.querySelectorAll('[data-orig]').forEach(btn => {
+    btn.onclick = () => {
+      const id = btn.dataset.orig;
+      state.showOrig[id] = !state.showOrig[id];
+      renderPosts();
+    };
+  });
+  el.querySelectorAll('[data-del]').forEach(btn => {
+    btn.onclick = () => {
+      const id = btn.dataset.del;
+      localStorage.removeItem(`nh:post:${id}`);
+      showToast(t().deleted);
+      renderPosts();
+    };
+  });
+  el.querySelectorAll('[data-rform]').forEach(form => {
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      const input = form.querySelector('input');
+      const val = input.value.trim();
+      if (!val) return;
+      const pid = form.dataset.rform;
+      const rid = Date.now().toString(36) + Math.random().toString(36).slice(2,5);
+      localStorage.setItem(`nh:reply:${pid}:${rid}`, JSON.stringify({
+        author: '나',
+        time: new Date().toLocaleTimeString('ko-KR', {hour:'2-digit', minute:'2-digit'}),
+        body: val,
+        createdAt: Date.now()
+      }));
+      input.value = '';
+      showToast(t().replied);
+      renderPosts();
+    };
+  });
+}
+
+function renderPromo() {
+  const el = document.getElementById('promo-list');
+  el.innerHTML = PROMO_ITEMS.map(item => `
+    <article class="card">
+      <h3 class="card-title">${esc(item.title)}</h3>
+      <div class="orig-box" style="white-space:pre-line;color:var(--text)">${esc(item.body)}</div>
+    </article>
+  `).join('');
+}
+
+function switchTab(tab) {
+  state.tab = tab;
+  sessionStorage.setItem('nh:tab', tab);
+  ['info','bus','board','promo'].forEach(k => {
+    document.getElementById(`view-${k}`).classList.toggle('hidden', k !== tab);
+    document.getElementById(`tab-${k}`).classList.toggle('active', k === tab);
+  });
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function renderAll() {
+  renderLangs();
+  renderText();
+  renderFilters();
+  renderPlaces();
+  renderBuses();
+  renderPosts();
+  renderPromo();
+  switchTab(state.tab);
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.onclick = () => switchTab(btn.dataset.tab);
+});
+
+document.getElementById('btn-submit-post').onclick = () => {
+  const bodyEl = document.getElementById('post-body');
+  const authorEl = document.getElementById('post-author');
+  const body = bodyEl.value.trim();
+  if (!body) { showToast(t().needBody); bodyEl.focus(); return; }
+  const id = Date.now().toString(36) + Math.random().toString(36).slice(2,5);
+  const post = {
+    id,
+    sample: false,
+    area: document.getElementById('post-area').value,
+    cat: document.getElementById('post-cat').value,
+    author: authorEl.value.trim() || '익명',
+    time: new Date().toLocaleTimeString('ko-KR', {hour:'2-digit', minute:'2-digit'}),
+    body,
+    createdAt: Date.now()
+  };
+  localStorage.setItem(`nh:post:${id}`, JSON.stringify(post));
+  bodyEl.value = '';
+  showToast(t().posted);
+  renderPosts();
+};
+
+renderAll();
+</script>
+</body>
+</html>

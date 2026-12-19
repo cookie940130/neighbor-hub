@@ -423,7 +423,7 @@
     width: 100%;
     max-width: 960px;
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 4px;
   }
   .tab-btn {
@@ -597,6 +597,48 @@
     background: var(--fill);
     color: var(--text);
   }
+  @media (max-width: 420px) {
+    .tabbar { padding-left: 8px; padding-right: 8px; gap: 4px; }
+    .tab-btn { font-size: 10.5px; letter-spacing: -0.02em; padding: 0 1px; }
+  }
+
+  /* Shorts (9:16 vertical cards) */
+  .shorts-wrap { max-width: 430px; margin: 0 auto; }
+  .shorts-head { margin: 4px 4px 12px; }
+  .shorts-head .hero-title { margin-bottom: 4px; }
+  .shorts-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; border-radius: 26px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .shorts-track::-webkit-scrollbar { display: none; }
+  .short-card {
+    position: relative; flex: 0 0 100%; width: 100%; aspect-ratio: 9 / 16; max-height: 76vh;
+    scroll-snap-align: center; border-radius: 26px; overflow: hidden;
+    display: flex; flex-direction: column; padding: 18px 18px 16px;
+    color: #fff; background: var(--sf-grad, linear-gradient(160deg, #0f7a52, #0a4b36));
+    box-sizing: border-box;
+  }
+  .short-card::before, .short-card::after {
+    content: ''; position: absolute; border-radius: 50%; background: rgb(255 255 255 / .08); pointer-events: none;
+  }
+  .short-card::before { width: 220px; height: 220px; right: -70px; top: -60px; }
+  .short-card::after { width: 140px; height: 140px; left: -50px; bottom: 90px; }
+  .sf-progress { position: relative; z-index: 1; display: flex; gap: 4px; margin-bottom: 12px; }
+  .sf-progress i { flex: 1; height: 3px; border-radius: 99px; background: rgb(255 255 255 / .25); overflow: hidden; }
+  .sf-progress i.done { background: #fff; }
+  .sf-progress i.current::after { content: ''; display: block; height: 100%; background: #fff; animation: sfbar 7s linear forwards; }
+  @keyframes sfbar { from { width: 0; } to { width: 100%; } }
+  .sf-top { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: .02em; color: var(--sf-accent, #d1fae5); }
+  .sf-top span:first-child { background: rgb(255 255 255 / .14); padding: 5px 10px; border-radius: 999px; }
+  .sf-emoji { position: relative; z-index: 1; font-size: 50px; margin: auto 0 10px; line-height: 1; }
+  .sf-kicker { position: relative; z-index: 1; font-size: 15px; font-weight: 700; color: var(--sf-accent, #d1fae5); margin-bottom: 4px; }
+  .sf-title { position: relative; z-index: 1; font-size: clamp(25px, 6.8vw, 33px); font-weight: 800; line-height: 1.16; letter-spacing: -0.02em; margin: 0 0 14px; white-space: pre-line; }
+  .sf-facts { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .sf-facts li { background: rgb(255 255 255 / .12); border: 1px solid rgb(255 255 255 / .16); border-radius: 14px; padding: 9px 11px; font-size: 13px; line-height: 1.42; font-weight: 500; }
+  .sf-cta { position: relative; z-index: 1; align-self: flex-start; margin-top: 14px; background: #fff !important; color: #111827 !important; font-weight: 800 !important; }
+  .shorts-ctrl { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 12px; }
+  .sf-nav { width: 40px; height: 40px; border-radius: 50%; background: var(--fill); color: var(--text); font-size: 20px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .shorts-dots { display: flex; gap: 6px; }
+  .shorts-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--fill-strong); padding: 0; }
+  .shorts-dot.active { width: 22px; border-radius: 99px; background: var(--green); }
+  .shorts-hint { text-align: center; font-size: 12px; color: var(--quiet); margin-top: 8px; }
 
   /* Toast */
   .toast {
@@ -716,6 +758,24 @@
     <p class="note" id="t-tr-note"></p>
   </section>
 
+  <!-- VIEW: SHORTS -->
+  <section id="view-shorts" class="hidden">
+    <div class="shorts-wrap">
+      <div class="shorts-head">
+        <div class="hero-title" id="t-sf-title">이웃허브 숏폼</div>
+        <div class="hero-sub" id="t-sf-sub">버스 막차·환승·할랄 정보를 7초씩 숏폼 카드로 빠르게 확인하세요.</div>
+      </div>
+      <div class="shorts-track" id="sf-track"></div>
+      <div class="shorts-ctrl">
+        <button class="sf-nav" id="sf-prev" type="button" aria-label="이전">‹</button>
+        <div class="shorts-dots" id="sf-dots"></div>
+        <button class="sf-nav" id="sf-next" type="button" aria-label="다음">›</button>
+      </div>
+      <p class="shorts-hint" id="t-sf-hint">좌우로 넘기거나 잠시 기다리면 자동으로 넘어가요.</p>
+      <p class="note" id="t-sf-note"></p>
+    </div>
+  </section>
+
   <!-- VIEW: BOARD -->
   <section id="view-board" class="hidden">
     <div class="compose-card">
@@ -800,6 +860,7 @@
     <button class="tab-btn active" data-tab="info" id="tab-info" type="button">생활정보</button>
     <button class="tab-btn" data-tab="bus" id="tab-bus" type="button">버스·막차</button>
     <button class="tab-btn" data-tab="transfer" id="tab-transfer" type="button">환승</button>
+    <button class="tab-btn" data-tab="shorts" id="tab-shorts" type="button">숏폼</button>
     <button class="tab-btn" data-tab="board" id="tab-board" type="button">소통</button>
     <button class="tab-btn" data-tab="promo" id="tab-promo" type="button">홍보문구</button>
   </div>
@@ -1392,6 +1453,55 @@ const QR_UI = {
 };
 Object.keys(QR_UI).forEach(l => Object.assign(UI[l], QR_UI[l]));
 
+const SHORTS_UI = {
+  ko: {
+    tabShorts: '숏폼',
+    sfTitle: '이웃허브 숏폼',
+    sfSub: '버스 막차·환승·할랄 정보를 7초씩 숏폼 카드로 빠르게 확인하세요.',
+    sfHint: '좌우로 넘기거나 잠시 기다리면 자동으로 넘어가요.',
+    sfNote: '2026년 12월 공개 시간표·지도 경로 기준이에요. 실제 운행·영업시간은 달라질 수 있어요.',
+    sfPrev: '이전',
+    sfNext: '다음'
+  },
+  en: {
+    tabShorts: 'Shorts',
+    sfTitle: 'Neighbor Hub Shorts',
+    sfSub: 'Quick 7-second cards for last buses, transfers, and halal spots.',
+    sfHint: 'Swipe left or right — it advances automatically too.',
+    sfNote: 'Based on Dec 2026 public timetables and map routes. Actual times may vary.',
+    sfPrev: 'Previous',
+    sfNext: 'Next'
+  },
+  uz: {
+    tabShorts: 'Qisqa',
+    sfTitle: 'Qo‘shni Hub qisqa kartalari',
+    sfSub: 'Oxirgi avtobus, almashtirish va halol joylar haqida 7 soniyalik kartalar.',
+    sfHint: 'Chapga yoki o‘ngga suring — o‘zi ham o‘tadi.',
+    sfNote: '2026-yil dekabr jadvali va xarita yo‘nalishlari asosida. Vaqtlar farq qilishi mumkin.',
+    sfPrev: 'Oldingi',
+    sfNext: 'Keyingi'
+  },
+  bn: {
+    tabShorts: 'শর্টস',
+    sfTitle: 'নেবার হাব শর্টস',
+    sfSub: 'শেষ বাস, ট্রান্সফার ও হালাল দোকান — ৭ সেকেন্ডের কার্ডে দ্রুত দেখুন।',
+    sfHint: 'বামে-ডানে সোয়াইপ করুন বা অপেক্ষা করুন, নিজেই বদলাবে।',
+    sfNote: 'ডিসেম্বর ২০২৬-এর সময়সূচি ও ম্যাপ রুট অনুযায়ী। সময় আলাদা হতে পারে।',
+    sfPrev: 'আগের',
+    sfNext: 'পরের'
+  },
+  vi: {
+    tabShorts: 'Shorts',
+    sfTitle: 'Neighbor Hub Shorts',
+    sfSub: 'Thẻ 7 giây: chuyến cuối, chuyển tuyến và điểm halal.',
+    sfHint: 'Vuốt trái phải hoặc đợi — thẻ tự chuyển.',
+    sfNote: 'Theo lịch 12/2026 và tuyến bản đồ. Giờ thực tế có thể khác.',
+    sfPrev: 'Trước',
+    sfNext: 'Sau'
+  }
+};
+Object.keys(SHORTS_UI).forEach(l => Object.assign(UI[l], SHORTS_UI[l]));
+
 const PLACES = [
   {
     id: 'hwaseong-center',
@@ -1706,6 +1816,96 @@ const PROMO_ITEMS = [
     id: 'promo-vi',
     title: '🇻🇳 Tiếng Việt (Facebook / Zalo)',
     body: 'Xin chào cộng đồng tại Hyangnam, Namyang & Suwon!\nTôi là tài xế xe buýt tuyến này và đang làm một trang web miễn phí tổng hợp trung tâm hỗ trợ, cửa hàng thực phẩm, viễn thông và bảng hỏi đáp địa phương.\nKhông cần tải app! Bạn cần thêm thông tin gì (bệnh viện, hiệu thuốc, giờ xe buýt) hãy bình luận nhé!\n👉 https://cookie940130.github.io/neighbor-hub/'
+  }
+];
+
+const SF_EPISODES = [
+  {
+    id: 'bus', emoji: '🚌', target: 'bus',
+    grad: 'linear-gradient(160deg, #0f7a52, #063d2b 78%)', accent: '#a7f3d0',
+    ko: {
+      badge: '향남·남양 버스 막차', kicker: '이거 하나만 기억하세요', title: '서울·수원 막차\n이렇게 타요',
+      facts: ['향남 → 사당: 8155·8156·G8157 · 사당 막차 23:30~00:00', '향남 → 수원역: 9802·35 · 밤 00:00~00:10까지', '남양 → 사당: 1008·1002 · 1008 현대연구소 22:40'],
+      cta: '버스 시간표 열기'
+    },
+    en: {
+      badge: 'Hyangnam · Namyang last buses', kicker: 'Remember just this', title: 'Last buses to Seoul\n& Suwon',
+      facts: ['Hyangnam → Sadang: 8155·8156·G8157 — last from Sadang 23:30–00:00', 'Hyangnam → Suwon Stn: 9802·35 — runs until 00:00–00:10', 'Namyang → Sadang: 1008·1002 — 1008 last from Hyundai R&D 22:40'],
+      cta: 'Open bus timetable'
+    },
+    uz: {
+      badge: 'Hyangnam · Namyang oxirgi avtobuslar', kicker: 'Bitta narsani eslab qoling', title: 'Seul va Suvonga\noxirgi avtobuslar',
+      facts: ['Hyangnam → Sadang: 8155·8156·G8157 — Sadangdan oxirgisi 23:30–00:00', 'Hyangnam → Suvon vokzali: 9802·35 — 00:00–00:10 gacha', 'Namyang → Sadang: 1008·1002 — 1008 Hyundai R&D dan 22:40'],
+      cta: 'Avtobus jadvalini ochish'
+    },
+    bn: {
+      badge: 'হ্যাংনাম · নাম্যাং শেষ বাস', kicker: 'শুধু এইটা মনে রাখুন', title: 'সিউল ও সুওনের\nশেষ বাস',
+      facts: ['হ্যাংনাম → সাদাং: 8155·8156·G8157 — সাদাং থেকে শেষ 23:30–00:00', 'হ্যাংনাম → সুওন স্টেশন: 9802·35 — 00:00–00:10 পর্যন্ত', 'নাম্যাং → সাদাং: 1008·1002 — 1008 হুন্দাই R&D থেকে 22:40'],
+      cta: 'বাসের সময়সূচি দেখুন'
+    },
+    vi: {
+      badge: 'Xe buýt cuối Hyangnam · Namyang', kicker: 'Chỉ cần nhớ điều này', title: 'Chuyến cuối đi Seoul\nvà Suwon',
+      facts: ['Hyangnam → Sadang: 8155·8156·G8157 — chuyến cuối từ Sadang 23:30–00:00', 'Hyangnam → Ga Suwon: 9802·35 — chạy tới 00:00–00:10', 'Namyang → Sadang: 1008·1002 — 1008 từ Hyundai R&D lúc 22:40'],
+      cta: 'Xem lịch xe buýt'
+    }
+  },
+  {
+    id: 'transfer', emoji: '🚇', target: 'transfer',
+    grad: 'linear-gradient(160deg, #1d4ed8, #172554 78%)', accent: '#bfdbfe',
+    ko: {
+      badge: '버스 → 지하철 환승', kicker: '어디서 갈아타야 빠를까?', title: '강남 79분\n수원 39분',
+      facts: ['향남 → 강남역: 8155·8156 → 사당역 → 2호선, 약 79분', '남양 → 수원역: 1008 → 어천역 → 수인분당선, 약 39분', '밤에는 사당역 4호선 막차 확인! 평일 00:30 · 주말 23:28'],
+      cta: '환승 가이드 열기'
+    },
+    en: {
+      badge: 'Bus → Subway transfer', kicker: 'Where should you transfer?', title: 'Gangnam 79 min\nSuwon 39 min',
+      facts: ['Hyangnam → Gangnam Stn: 8155·8156 → Sadang → Line 2, about 79 min', 'Namyang → Suwon Stn: 1008 → Eocheon → Suin–Bundang Line, about 39 min', 'At night check Sadang Line 4 last train: weekdays 00:30 · weekends 23:28'],
+      cta: 'Open transfer guide'
+    },
+    uz: {
+      badge: 'Avtobus → metro almashtirish', kicker: 'Qayerda almashtirsangiz tez?', title: 'Gangnam 79 daqiqa\nSuvon 39 daqiqa',
+      facts: ['Hyangnam → Gangnam: 8155·8156 → Sadang → 2-liniya, taxminan 79 daq.', 'Namyang → Suvon vokzali: 1008 → Eocheon → Suin-Bundang, taxminan 39 daq.', 'Kechasi Sadang 4-liniya oxirgi metro: ish kuni 00:30 · dam olish 23:28'],
+      cta: 'Almashish qo‘llanmasini ochish'
+    },
+    bn: {
+      badge: 'বাস → সাবওয়ে ট্রান্সফার', kicker: 'কোথায় বদলালে দ্রুত হবে?', title: 'গ্যাংনাম ৭৯ মিনিট\nসুওন ৩৯ মিনিট',
+      facts: ['হ্যাংনাম → গ্যাংনাম: 8155·8156 → সাদাং → ২ নম্বর লাইন, প্রায় ৭৯ মিনিট', 'নাম্যাং → সুওন স্টেশন: 1008 → ইওচন → সুইন-বুন্দাং লাইন, প্রায় ৩৯ মিনিট', 'রাতে সাদাং ৪ নম্বর লাইনের শেষ ট্রেন: সপ্তাহের দিন 00:30 · ছুটির দিন 23:28'],
+      cta: 'ট্রান্সফার গাইড দেখুন'
+    },
+    vi: {
+      badge: 'Chuyển xe buýt → tàu điện', kicker: 'Đổi ở đâu cho nhanh?', title: 'Gangnam 79 phút\nSuwon 39 phút',
+      facts: ['Hyangnam → Gangnam: 8155·8156 → Sadang → tuyến 2, khoảng 79 phút', 'Namyang → Ga Suwon: 1008 → Eocheon → tuyến Suin–Bundang, khoảng 39 phút', 'Buổi tối kiểm tra tàu cuối tuyến 4 ở Sadang: ngày thường 00:30 · cuối tuần 23:28'],
+      cta: 'Mở hướng dẫn chuyển tuyến'
+    }
+  },
+  {
+    id: 'halal', emoji: '🕌', target: 'info',
+    grad: 'linear-gradient(160deg, #6d28d9, #2e1065 78%)', accent: '#ddd6fe',
+    ko: {
+      badge: '할랄 마트 · 지원센터', kicker: '낯선 동네라도 문제없어요', title: '할랄 마트와\n외국인 지원센터',
+      facts: ['화성시외국인복지센터: 향남 발안공단로 92-23 · 031-8059-1261', '할랄푸드 향남 3.1만세로 1124 · 알사바할랄마트·할랄바자르 남양', '수원역: 다문화푸드랜드·타슈켄트·터키케밥하우스'],
+      cta: '생활정보 지도 열기'
+    },
+    en: {
+      badge: 'Halal marts · Support centers', kicker: 'Even in a new town, you are covered', title: 'Halal food &\nsupport centers',
+      facts: ['Hwaseong Foreigners Welfare Center: 92-23 Baran Industrial Rd, Hyangnam · 031-8059-1261', 'Halal Food Hyangnam (3.1manse-ro 1124) · Al Saba Halal Mart & Halal Bazaar in Namyang', 'Suwon Station: Multicultural Foodland, Tashkent, Turkish Kebab House'],
+      cta: 'Open places map'
+    },
+    uz: {
+      badge: 'Halol do‘konlar · Yordam markazlari', kicker: 'Yangi shaharda ham muammo yo‘q', title: 'Halol oziq-ovqat va\nyordam markazlari',
+      facts: ['Hwaseong xorijiylar markazi: Hyangnam, Baran sanoat ko‘chasi 92-23 · 031-8059-1261', 'Halal Food Hyangnam (3.1manse-ro 1124) · Al Saba va Halal Bazaar Namyangda', 'Suvon vokzali: Multicultural Foodland, Toshkent, Turk Kebab House'],
+      cta: 'Joylar xaritasini ochish'
+    },
+    bn: {
+      badge: 'হালাল দোকান · সহায়তা কেন্দ্র', kicker: 'নতুন শহরেও চিন্তা নেই', title: 'হালাল খাবার ও\nসহায়তা কেন্দ্র',
+      facts: ['হোয়াসং বিদেশি কল্যাণ কেন্দ্র: হ্যাংনাম বারান ইন্ডাস্ট্রিয়াল রোড 92-23 · 031-8059-1261', 'হালাল ফুড হ্যাংনাম (3.1manse-ro 1124) · আল সাবা ও হালাল বাজার নাম্যাং', 'সুওন স্টেশন: মাল্টিকালচারাল ফুডল্যান্ড, তাশখন্দ, টার্কিশ কাবাব হাউস'],
+      cta: 'স্থানের তালিকা দেখুন'
+    },
+    vi: {
+      badge: 'Cửa hàng Halal · Trung tâm hỗ trợ', kicker: 'Thị trấn mới cũng không lo', title: 'Thực phẩm Halal &\ntrung tâm hỗ trợ',
+      facts: ['Trung tâm Phúc lợi Người nước ngoài Hwaseong: 92-23 Baran, Hyangnam · 031-8059-1261', 'Halal Food Hyangnam (3.1manse-ro 1124) · Al Saba & Halal Bazaar ở Namyang', 'Ga Suwon: Phố ẩm thực đa văn hóa, Tashkent, Turkish Kebab House'],
+      cta: 'Mở danh sách địa điểm'
+    }
   }
 ];
 
@@ -2194,7 +2394,8 @@ let state = {
   boardArea: 'all',
   showOrig: {},
   trFrom: 'hyangnam',
-  trDest: 'gangnam'
+  trDest: 'gangnam',
+  sfIndex: 0
 };
 
 function t() { return UI[state.lang] || UI.ko; }
@@ -2510,6 +2711,13 @@ function renderText() {
   document.getElementById('t-qr-title').textContent = u.qrTitle;
   document.getElementById('t-qr-desc').textContent = u.qrDesc;
   document.getElementById('qr-save').textContent = u.qrSave;
+  document.getElementById('tab-shorts').textContent = u.tabShorts;
+  document.getElementById('t-sf-title').textContent = u.sfTitle;
+  document.getElementById('t-sf-sub').textContent = u.sfSub;
+  document.getElementById('t-sf-hint').textContent = u.sfHint;
+  document.getElementById('t-sf-note').textContent = u.sfNote;
+  document.getElementById('sf-prev').setAttribute('aria-label', u.sfPrev);
+  document.getElementById('sf-next').setAttribute('aria-label', u.sfNext);
 
   // Update selects
   const areaSel = document.getElementById('post-area');
@@ -2857,6 +3065,66 @@ function renderPosts() {
   });
 }
 
+let shortsTimer = null;
+let sfScrollTimer = null;
+
+function sfData(ep) { return ep[state.lang] || ep.ko; }
+
+function renderShorts() {
+  const track = document.getElementById('sf-track');
+  if (!track) return;
+  const n = SF_EPISODES.length;
+  if (!n) return;
+  if (!Number.isInteger(state.sfIndex) || state.sfIndex < 0 || state.sfIndex >= n) state.sfIndex = 0;
+  track.innerHTML = SF_EPISODES.map((ep, i) => {
+    const d = sfData(ep);
+    const bars = SF_EPISODES.map((_, j) => `<i class="${j < i ? 'done' : j === i ? 'current' : ''}"></i>`).join('');
+    return `<article class="short-card" style="--sf-grad:${ep.grad};--sf-accent:${ep.accent}">
+      <div class="sf-progress">${bars}</div>
+      <div class="sf-top"><span>${esc(d.badge)}</span><span>${i + 1} / ${n}</span></div>
+      <div class="sf-emoji">${ep.emoji}</div>
+      <div class="sf-kicker">${esc(d.kicker)}</div>
+      <h3 class="sf-title">${esc(d.title)}</h3>
+      <ul class="sf-facts">${d.facts.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
+      <button type="button" class="btn small sf-cta" data-target="${ep.target}">${esc(d.cta)} →</button>
+    </article>`;
+  }).join('');
+  const dots = document.getElementById('sf-dots');
+  dots.innerHTML = SF_EPISODES.map((_, i) => `<button type="button" class="shorts-dot ${i === state.sfIndex ? 'active' : ''}" data-i="${i}" aria-label="${i + 1}"></button>`).join('');
+  dots.querySelectorAll('button').forEach(b => { b.onclick = () => goShort(Number(b.dataset.i)); });
+  track.querySelectorAll('.sf-cta').forEach(b => { b.onclick = () => switchTab(b.dataset.target); });
+  track.scrollLeft = state.sfIndex * track.clientWidth;
+  track.onscroll = () => {
+    clearTimeout(sfScrollTimer);
+    sfScrollTimer = setTimeout(() => {
+      const w = track.clientWidth;
+      if (!w) return;
+      const i = Math.round(track.scrollLeft / w);
+      if (i >= 0 && i < n && i !== state.sfIndex) {
+        state.sfIndex = i;
+        renderShorts();
+      }
+    }, 180);
+  };
+  restartShortsTimer();
+}
+
+function goShort(i) {
+  const n = SF_EPISODES.length;
+  if (!n) return;
+  state.sfIndex = ((i % n) + n) % n;
+  renderShorts();
+}
+
+function restartShortsTimer() {
+  clearInterval(shortsTimer);
+  if (state.tab !== 'shorts' || SF_EPISODES.length < 2) return;
+  shortsTimer = setInterval(() => {
+    if (state.tab !== 'shorts') { clearInterval(shortsTimer); return; }
+    goShort(state.sfIndex + 1);
+  }, 7000);
+}
+
 function renderPromo() {
   const el = document.getElementById('promo-list');
   el.innerHTML = PROMO_ITEMS.map(item => `
@@ -2870,10 +3138,12 @@ function renderPromo() {
 function switchTab(tab) {
   state.tab = tab;
   sessionStorage.setItem('nh:tab', tab);
-  ['info','bus','transfer','board','promo'].forEach(k => {
+  ['info','bus','transfer','shorts','board','promo'].forEach(k => {
     document.getElementById(`view-${k}`).classList.toggle('hidden', k !== tab);
     document.getElementById(`tab-${k}`).classList.toggle('active', k === tab);
   });
+  if (tab === 'shorts') renderShorts();
+  else { clearInterval(shortsTimer); shortsTimer = null; }
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
@@ -2884,6 +3154,7 @@ function renderAll() {
   renderPlaces();
   renderBuses();
   renderTransfer();
+  renderShorts();
   renderPosts();
   renderPromo();
   renderAccount();
@@ -2893,6 +3164,8 @@ function renderAll() {
 document.querySelectorAll('.tab-btn').forEach(btn => {
   btn.onclick = () => switchTab(btn.dataset.tab);
 });
+document.getElementById('sf-prev').onclick = () => goShort(state.sfIndex - 1);
+document.getElementById('sf-next').onclick = () => goShort(state.sfIndex + 1);
 
 document.getElementById('btn-submit-post').onclick = async () => {
   const bodyEl = document.getElementById('post-body');

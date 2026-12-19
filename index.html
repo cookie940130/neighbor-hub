@@ -739,6 +739,34 @@
       <button class="btn primary" id="btn-submit-post" type="button">글 올리기</button>
     </div>
 
+    <article class="card" id="acct-card">
+      <h3 class="card-title" id="t-acct-title">내 아이디 · 받은 질문</h3>
+      <p class="card-desc" id="t-acct-sub"></p>
+      <div id="acct-guest">
+        <input class="field" id="acct-id" autocomplete="username" placeholder="아이디 (영문·숫자 3~20자)">
+        <input class="field" id="acct-pw" type="password" autocomplete="current-password" placeholder="비밀번호 (6자 이상)">
+        <div class="card-actions" style="justify-content:flex-start">
+          <button class="btn primary" id="btn-login" type="button">로그인</button>
+          <button class="btn" id="btn-signup" type="button">가입하기</button>
+        </div>
+      </div>
+      <div id="acct-user" class="hidden">
+        <div class="info-lines" style="margin-top:6px">
+          <div><strong id="acct-username"></strong> <span class="tag" id="acct-badge"></span></div>
+        </div>
+        <div class="card-actions" style="justify-content:flex-start">
+          <button class="btn small" id="btn-logout" type="button">로그아웃</button>
+        </div>
+        <h4 class="card-title" style="font-size:15px;margin-top:12px" id="t-myq-title">받은 질문함</h4>
+        <div id="q-list"></div>
+      </div>
+    </article>
+
+    <article class="card" id="members-card">
+      <h3 class="card-title" id="t-members-title">회원에게 비공개 질문 보내기</h3>
+      <div id="members-list"></div>
+    </article>
+
     <div class="strip-wrap">
       <div class="strip" id="board-area-strip"></div>
     </div>
@@ -810,7 +838,7 @@ const UI = {
     copied: '복사했어요!',
     infoNote: '방문 전 전화로 영업시간을 한 번 확인해 주세요. (통계 출처: 화성특례시청 · 행안부 2025.11 기준)',
     boardTitle: '동네 질문·소통 게시판',
-    boardSub: '병원, 마트, 버스 막차, 생활 팁을 모국어로 편하게 물어보세요. (시제품에서는 기기에 저장돼요)',
+    boardSub: '병원, 마트, 버스 막차, 생활 팁을 모국어로 편하게 물어보세요. 게시글은 실시간으로 모두에게 공유돼요.',
     nickPh: '닉네임 (예: Aziz)',
     bodyPh: '질문이나 공유할 동네 정보를 적어 주세요.',
     submitPost: '글 올리기',
@@ -842,7 +870,32 @@ const UI = {
     via: '주요 경유',
     empty: '조건에 맞는 항목이 아직 없어요.',
     deletePost: '삭제',
-    deleted: '삭제했어요.'
+    deleted: '삭제했어요.',
+    acctTitle: '내 아이디 · 받은 질문',
+    acctSub: '아이디와 비밀번호(6자 이상)로 가입해 보세요. 로그인하면 누구나 나에게만 보이는 비공개 질문을 보낼 수 있고, 받은 질문은 나만 볼 수 있어요.',
+    idPh: '아이디 (영문·숫자 3~20자)',
+    pwPh: '비밀번호 (6자 이상)',
+    loginBtn: '로그인',
+    signupBtn: '가입하기',
+    logoutBtn: '로그아웃',
+    myQuestions: '받은 질문함',
+    noQuestions: '아직 받은 질문이 없어요.',
+    membersTitle: '회원에게 비공개 질문 보내기',
+    membersEmpty: '아직 가입한 회원이 없어요. 첫 회원이 되어 보세요!',
+    askBtn: '질문하기',
+    askPh: '이 회원에게만 보이는 질문을 적어 주세요.',
+    askSend: '비공개로 보내기',
+    askSent: '비공개 질문을 보냈어요!',
+    needId: '아이디는 영문·숫자 3자 이상으로 입력해 주세요.',
+    needPw: '비밀번호는 6자 이상 입력해 주세요.',
+    idTaken: '이미 누군가 쓰고 있는 아이디예요.',
+    badLogin: '아이디나 비밀번호가 맞지 않아요.',
+    signupOk: '가입하고 로그인했어요!',
+    loginOk: '로그인했어요!',
+    logoutOk: '로그아웃했어요.',
+    loggedInAs: '로그인됨',
+    anonName: '방문자',
+    askTo: '에게 질문'
   },
   en: {
     appTitle: 'Neighbor Hub · Hwaseong & Suwon',
@@ -865,7 +918,7 @@ const UI = {
     copied: 'Copied!',
     infoNote: 'Please call ahead to confirm opening hours. (Stats: Hwaseong City / MOIS Nov 2025)',
     boardTitle: 'Local Q&A Community',
-    boardSub: 'Ask about clinics, halal marts, last buses, and life tips in your language. (Saved on this device in prototype)',
+    boardSub: 'Ask about clinics, halal marts, last buses, and life tips in your language. Posts are shared live with everyone.',
     nickPh: 'Nickname (e.g., Aziz)',
     bodyPh: 'Write a question or share a helpful local tip.',
     submitPost: 'Post',
@@ -897,7 +950,32 @@ const UI = {
     via: 'Via',
     empty: 'No items match this filter yet.',
     deletePost: 'Delete',
-    deleted: 'Deleted.'
+    deleted: 'Deleted.',
+    acctTitle: 'My ID · Private Questions',
+    acctSub: 'Create an ID and password (6+ characters). Once logged in, anyone can send you private questions — only you can read them.',
+    idPh: 'ID (letters/numbers, 3–20)',
+    pwPh: 'Password (6+ characters)',
+    loginBtn: 'Log in',
+    signupBtn: 'Sign up',
+    logoutBtn: 'Log out',
+    myQuestions: 'My inbox',
+    noQuestions: 'No questions yet.',
+    membersTitle: 'Send a private question to a member',
+    membersEmpty: 'No members yet. Be the first!',
+    askBtn: 'Ask',
+    askPh: 'Write a question only this member can see.',
+    askSend: 'Send privately',
+    askSent: 'Private question sent!',
+    needId: 'ID must be 3+ letters or numbers.',
+    needPw: 'Password must be at least 6 characters.',
+    idTaken: 'That ID is already taken.',
+    badLogin: 'Wrong ID or password.',
+    signupOk: 'Signed up and logged in!',
+    loginOk: 'Logged in!',
+    logoutOk: 'Logged out.',
+    loggedInAs: 'Logged in',
+    anonName: 'Guest',
+    askTo: ' · ask'
   },
   uz: {
     appTitle: "Qo'shni Hub · Hyangnam · Namyang · Suvon",
@@ -920,7 +998,7 @@ const UI = {
     copied: 'Nusxa olindi!',
     infoNote: 'Borishdan oldin ish vaqtini telefon orqali tekshiring. (Statistika: Hwaseong / MOIS 2025.11)',
     boardTitle: 'Mahalliy savol-javob taxtasi',
-    boardSub: 'Shifoxona, do‘kon, oxirgi avtobus haqida o‘z tilingizda so‘rang. (Sinov versiyasida qurilmada saqlanadi)',
+    boardSub: 'Shifoxona, do‘kon, oxirgi avtobus haqida o‘z tilingizda so‘rang. E’lonlar hamma uchun jonli ulashiladi.',
     nickPh: 'Ism (masalan: Aziz)',
     bodyPh: 'Savolingiz yoki foydali maslahatni yozing.',
     submitPost: 'Yuborish',
@@ -952,7 +1030,32 @@ const UI = {
     via: 'Asosiy bekatlar',
     empty: 'Hozircha bu filtr bo‘yicha natija yo‘q.',
     deletePost: "O'chirish",
-    deleted: "O'chirildi."
+    deleted: "O'chirildi.",
+    acctTitle: 'Mening ID · Shaxsiy savollar',
+    acctSub: 'ID va parol (6+ belgi) bilan ro‘yxatdan o‘ting. Kirgandan so‘ng istalgan kishi sizga faqat siz ko‘radigan shaxsiy savol yuborishi mumkin.',
+    idPh: 'ID (harf/raqam, 3–20)',
+    pwPh: 'Parol (kamida 6 belgi)',
+    loginBtn: 'Kirish',
+    signupBtn: 'Ro‘yxatdan o‘tish',
+    logoutBtn: 'Chiqish',
+    myQuestions: 'Kelgan savollar',
+    noQuestions: 'Hozircha savol yo‘q.',
+    membersTitle: 'A’zoga shaxsiy savol yuborish',
+    membersEmpty: 'Hozircha a’zo yo‘q. Birinchi bo‘ling!',
+    askBtn: 'Savol berish',
+    askPh: 'Faqat shu a’zo ko‘radigan savol yozing.',
+    askSend: 'Shaxsiy yuborish',
+    askSent: 'Shaxsiy savol yuborildi!',
+    needId: 'ID kamida 3 ta harf/raqam bo‘lsin.',
+    needPw: 'Parol kamida 6 belgi bo‘lsin.',
+    idTaken: 'Bu ID allaqachon band.',
+    badLogin: 'ID yoki parol xato.',
+    signupOk: 'Ro‘yxatdan o‘tdingiz va kirdingiz!',
+    loginOk: 'Kirdingiz!',
+    logoutOk: 'Chiqdingiz.',
+    loggedInAs: 'Kirgan',
+    anonName: 'Mehmon',
+    askTo: ' · savol'
   },
   bn: {
     appTitle: 'নেইবার হাব · হ্যাংনাম·নাম্যাং·সুওন',
@@ -975,7 +1078,7 @@ const UI = {
     copied: 'কপি হয়েছে!',
     infoNote: 'যাওয়ার আগে ফোনে সময় নিশ্চিত করে নিন। (তথ্য: হোয়াসং সিটি · ২০২৫.১১)',
     boardTitle: 'স্থানীয় প্রশ্ন-উত্তর বোর্ড',
-    boardSub: 'হাসপাতাল, বাজার, শেষ বাসের সময় নিজের ভাষায় জিজ্ঞাসা করুন। (প্রোটোটাইপে এই ডিভাইসে সংরক্ষিত থাকে)',
+    boardSub: 'হাসপাতাল, বাজার, শেষ বাসের সময় নিজের ভাষায় জিজ্ঞাসা করুন। পোস্ট সবাই সঙ্গে সঙ্গে দেখতে পায়।',
     nickPh: 'নাম (যেমন: রাহিম)',
     bodyPh: 'প্রশ্ন বা দরকারি তথ্য লিখুন।',
     submitPost: 'পোস্ট করুন',
@@ -1007,7 +1110,32 @@ const UI = {
     via: 'প্রধান স্টপ',
     empty: 'এই ফিল্টারে কোনো তথ্য পাওয়া যায়নি।',
     deletePost: 'মুছুন',
-    deleted: 'মুছে ফেলা হয়েছে।'
+    deleted: 'মুছে ফেলা হয়েছে।',
+    acctTitle: 'আমার আইডি · ব্যক্তিগত প্রশ্ন',
+    acctSub: 'আইডি ও পাসওয়ার্ড (৬+ অক্ষর) দিয়ে সাইন আপ করুন। লগইন করলে যে কেউ আপনাকে শুধু আপনি দেখতে পাবেন এমন ব্যক্তিগত প্রশ্ন পাঠাতে পারবে।',
+    idPh: 'আইডি (ইংরেজি অক্ষর/সংখ্যা, ৩–২০)',
+    pwPh: 'পাসওয়ার্ড (৬+ অক্ষর)',
+    loginBtn: 'লগইন',
+    signupBtn: 'সাইন আপ',
+    logoutBtn: 'লগআউট',
+    myQuestions: 'আসা প্রশ্ন',
+    noQuestions: 'এখনো কোনো প্রশ্ন আসেনি।',
+    membersTitle: 'সদস্যকে ব্যক্তিগত প্রশ্ন পাঠান',
+    membersEmpty: 'এখনো কোনো সদস্য নেই। প্রথম হোন!',
+    askBtn: 'প্রশ্ন করুন',
+    askPh: 'শুধু এই সদস্য দেখবে এমন প্রশ্ন লিখুন।',
+    askSend: 'গোপনে পাঠান',
+    askSent: 'ব্যক্তিগত প্রশ্ন পাঠানো হয়েছে!',
+    needId: 'আইডি অন্তত ৩ অক্ষর/সংখ্যার হতে হবে।',
+    needPw: 'পাসওয়ার্ড অন্তত ৬ অক্ষরের হতে হবে।',
+    idTaken: 'এই আইডি ইতিমধ্যে নেওয়া হয়েছে।',
+    badLogin: 'আইডি বা পাসওয়ার্ড মেলেনি।',
+    signupOk: 'সাইন আপ ও লগইন সম্পন্ন!',
+    loginOk: 'লগইন হয়েছে!',
+    logoutOk: 'লগআউট হয়েছে।',
+    loggedInAs: 'লগইন',
+    anonName: 'অতিথি',
+    askTo: ' · প্রশ্ন'
   },
   vi: {
     appTitle: 'Neighbor Hub · Hyangnam · Namyang · Suwon',
@@ -1030,7 +1158,7 @@ const UI = {
     copied: 'Đã sao chép!',
     infoNote: 'Vui lòng gọi trước để xác nhận giờ mở cửa. (Số liệu: Hwaseong / MOIS 11/2025)',
     boardTitle: 'Bảng hỏi đáp địa phương',
-    boardSub: 'Hỏi về bệnh viện, siêu thị, chuyến xe buýt cuối bằng ngôn ngữ của bạn. (Lưu trên thiết bị này ở bản thử)',
+    boardSub: 'Hỏi về bệnh viện, siêu thị, chuyến xe buýt cuối bằng ngôn ngữ của bạn. Bài đăng được chia sẻ trực tiếp với mọi người.',
     nickPh: 'Tên (vd: Minh)',
     bodyPh: 'Nhập câu hỏi hoặc mẹo sống hữu ích.',
     submitPost: 'Đăng bài',
@@ -1062,7 +1190,32 @@ const UI = {
     via: 'Qua các điểm',
     empty: 'Chưa có mục nào khớp bộ lọc.',
     deletePost: 'Xóa',
-    deleted: 'Đã xóa.'
+    deleted: 'Đã xóa.',
+    acctTitle: 'ID của tôi · Câu hỏi riêng tư',
+    acctSub: 'Tạo ID và mật khẩu (từ 6 ký tự). Sau khi đăng nhập, mọi người có thể gửi câu hỏi riêng tư — chỉ bạn mới đọc được.',
+    idPh: 'ID (chữ/số, 3–20)',
+    pwPh: 'Mật khẩu (từ 6 ký tự)',
+    loginBtn: 'Đăng nhập',
+    signupBtn: 'Đăng ký',
+    logoutBtn: 'Đăng xuất',
+    myQuestions: 'Hộp câu hỏi',
+    noQuestions: 'Chưa có câu hỏi nào.',
+    membersTitle: 'Gửi câu hỏi riêng tư cho thành viên',
+    membersEmpty: 'Chưa có thành viên nào. Hãy là người đầu tiên!',
+    askBtn: 'Hỏi',
+    askPh: 'Viết câu hỏi chỉ thành viên này nhìn thấy.',
+    askSend: 'Gửi riêng tư',
+    askSent: 'Đã gửi câu hỏi riêng tư!',
+    needId: 'ID cần 3+ chữ hoặc số.',
+    needPw: 'Mật khẩu cần ít nhất 6 ký tự.',
+    idTaken: 'ID này đã được sử dụng.',
+    badLogin: 'Sai ID hoặc mật khẩu.',
+    signupOk: 'Đã đăng ký và đăng nhập!',
+    loginOk: 'Đã đăng nhập!',
+    logoutOk: 'Đã đăng xuất.',
+    loggedInAs: 'Đã đăng nhập',
+    anonName: 'Khách',
+    askTo: ' · hỏi'
   }
 };
 
@@ -2073,6 +2226,166 @@ const QR_B64 = 'iVBORw0KGgoAAAANSUhEUgAAAzQAAAM0CAIAAADiEPAgAAAP5ElEQVR42u3YwY6s
 let remotePosts = null;
 let sbError = false;
 
+// ---- Accounts & private questions (Supabase Auth + RLS) ----
+const SB_AUTH_KEY = 'nh:auth';
+let authSession = null;
+let myQuestions = null;
+let memberList = null;
+let askOpenId = null;
+
+function loadAuthSession() {
+  try {
+    const raw = localStorage.getItem(SB_AUTH_KEY);
+    authSession = raw ? JSON.parse(raw) : null;
+  } catch (e) { authSession = null; }
+  return authSession;
+}
+function saveAuthSession(s) {
+  authSession = s;
+  if (s) localStorage.setItem(SB_AUTH_KEY, JSON.stringify(s));
+  else localStorage.removeItem(SB_AUTH_KEY);
+}
+function memberEmail(username) {
+  return username.toLowerCase() + '@members.neighborhub.app';
+}
+async function userFetch(url, opts) {
+  const s = authSession;
+  if (!s) return null;
+  const build = () => Object.assign({ apikey: SB_KEY, 'Content-Type': 'application/json', Authorization: `Bearer ${authSession.access_token}` }, (opts && opts.headers) || {});
+  let res = await fetch(url, Object.assign({}, opts || {}, { headers: build() }));
+  if (res.status === 401 && s.refresh_token) {
+    try {
+      const rr = await fetch(`${SB_URL}/auth/v1/token?grant_type=refresh_token`, {
+        method: 'POST',
+        headers: { apikey: SB_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ refresh_token: s.refresh_token })
+      });
+      if (rr.ok) {
+        const nd = await rr.json();
+        authSession = Object.assign({}, s, {
+          access_token: nd.access_token,
+          refresh_token: nd.refresh_token || s.refresh_token,
+          expires_at: nd.expires_at
+        });
+        localStorage.setItem(SB_AUTH_KEY, JSON.stringify(authSession));
+        res = await fetch(url, Object.assign({}, opts || {}, { headers: build() }));
+      }
+    } catch (e) {}
+  }
+  return res;
+}
+function fmtTime(iso) {
+  try {
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    return d.toLocaleDateString() + ' ' + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  } catch (e) { return ''; }
+}
+
+async function fetchMembers() {
+  try {
+    const res = await fetch(`${SB_URL}/rest/v1/nh_members?select=*&order=created_at.desc`, { headers: { apikey: SB_KEY } });
+    memberList = res.ok ? await res.json() : null;
+  } catch (e) { memberList = null; }
+  renderMembers();
+}
+
+async function fetchMyQuestions() {
+  if (!authSession) { myQuestions = null; renderAccount(); return; }
+  try {
+    const res = await userFetch(`${SB_URL}/rest/v1/nh_questions?to_id=eq.${encodeURIComponent(authSession.uid)}&select=*&order=created_at.desc`);
+    if (!res || !res.ok) throw new Error('HTTP');
+    myQuestions = await res.json();
+  } catch (e) { myQuestions = null; }
+  renderAccount();
+}
+
+function renderAccount() {
+  const u = t();
+  const guest = document.getElementById('acct-guest');
+  const userEl = document.getElementById('acct-user');
+  if (!guest || !userEl) return;
+  if (authSession) {
+    guest.classList.add('hidden');
+    userEl.classList.remove('hidden');
+    document.getElementById('acct-username').textContent = authSession.username;
+    document.getElementById('acct-badge').textContent = u.loggedInAs;
+    const listEl = document.getElementById('q-list');
+    const qs = Array.isArray(myQuestions) ? myQuestions : [];
+    if (!qs.length) {
+      listEl.innerHTML = `<div class="empty">${esc(u.noQuestions)}</div>`;
+    } else {
+      listEl.innerHTML = qs.map(q => `<div class="reply-item" style="display:block">
+        <div><span class="reply-author">${esc(q.from_name || u.anonName)}</span><span class="reply-time">${esc(fmtTime(q.created_at))}</span></div>
+        <div style="margin-top:4px">${esc(q.body)}</div>
+      </div>`).join('');
+    }
+  } else {
+    guest.classList.remove('hidden');
+    userEl.classList.add('hidden');
+  }
+  renderMembers();
+}
+
+function renderMembers() {
+  const u = t();
+  const el = document.getElementById('members-list');
+  if (!el) return;
+  const members = (Array.isArray(memberList) ? memberList : []).filter(m => m && m.id && m.username);
+  if (!members.length) {
+    el.innerHTML = `<div class="empty">${esc(u.membersEmpty)}</div>`;
+    return;
+  }
+  el.innerHTML = members.map(m => {
+    const open = askOpenId === m.id;
+    const mine = authSession && authSession.uid === m.id;
+    return `<div class="member-item" style="margin-top:10px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+        <strong>${esc(m.username)}</strong>
+        ${mine ? '' : `<button class="btn small" type="button" data-askbtn="${esc(m.id)}">${esc(u.askBtn)}</button>`}
+      </div>
+      ${open ? `<form class="reply-form" data-askform="${esc(m.id)}" style="margin-top:6px">
+        ${authSession ? '' : `<input class="field" data-askname placeholder="${esc(u.nickPh)}">`}
+        <textarea class="field" data-askbody rows="2" placeholder="${esc(u.askPh)}"></textarea>
+        <button class="btn primary small" type="submit">${esc(u.askSend)}</button>
+      </form>` : ''}
+    </div>`;
+  }).join('');
+
+  el.querySelectorAll('[data-askbtn]').forEach(btn => {
+    btn.onclick = () => {
+      const id = btn.dataset.askbtn;
+      askOpenId = (askOpenId === id) ? null : id;
+      renderMembers();
+    };
+  });
+  el.querySelectorAll('[data-askform]').forEach(form => {
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const toId = form.dataset.askform;
+      const bodyEl = form.querySelector('[data-askbody]');
+      const nameEl = form.querySelector('[data-askname]');
+      const body = bodyEl ? bodyEl.value.trim() : '';
+      if (!body) return;
+      const fromName = authSession ? authSession.username : ((nameEl && nameEl.value.trim()) || t().anonName);
+      const qid = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ('q-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8));
+      try {
+        const res = await fetch(`${SB_URL}/rest/v1/nh_questions`, {
+          method: 'POST',
+          headers: { apikey: SB_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+          body: JSON.stringify({ id: qid, from_id: authSession ? authSession.uid : 'anonymous', from_name: fromName, to_id: toId, body })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        askOpenId = null;
+        showToast(t().askSent);
+        renderMembers();
+      } catch (err) {
+        showToast('Error: ' + err.message);
+      }
+    };
+  });
+}
+
 async function fetchRemotePosts() {
   try {
     const res = await fetch(`${SB_URL}/rest/v1/posts?select=*`, {
@@ -2174,6 +2487,16 @@ function renderText() {
   document.getElementById('tab-bus').textContent = u.tabBus;
   document.getElementById('tab-board').textContent = u.tabBoard;
   document.getElementById('tab-promo').textContent = u.tabPromo;
+  document.getElementById('t-acct-title').textContent = u.acctTitle;
+  document.getElementById('t-acct-sub').textContent = u.acctSub;
+  document.getElementById('acct-id').placeholder = u.idPh;
+  document.getElementById('acct-pw').placeholder = u.pwPh;
+  document.getElementById('btn-login').textContent = u.loginBtn;
+  document.getElementById('btn-signup').textContent = u.signupBtn;
+  document.getElementById('btn-logout').textContent = u.logoutBtn;
+  document.getElementById('t-myq-title').textContent = u.myQuestions;
+  document.getElementById('t-members-title').textContent = u.membersTitle;
+  renderAccount();
   document.getElementById('t-bus-title').textContent = u.busTitle;
   document.getElementById('t-bus-sub').textContent = u.busSub;
   document.getElementById('t-bus-note').textContent = u.busNote;
@@ -2563,6 +2886,7 @@ function renderAll() {
   renderTransfer();
   renderPosts();
   renderPromo();
+  renderAccount();
   switchTab(state.tab);
 }
 
@@ -2609,8 +2933,95 @@ document.getElementById('btn-submit-post').onclick = async () => {
   }
 };
 
+document.getElementById('btn-signup').onclick = async () => {
+  const idEl = document.getElementById('acct-id');
+  const pwEl = document.getElementById('acct-pw');
+  const btn = document.getElementById('btn-signup');
+  const username = (idEl.value || '').trim().toLowerCase();
+  const password = pwEl.value || '';
+  if (!/^[a-z0-9_]{3,20}$/.test(username)) { showToast(t().needId); idEl.focus(); return; }
+  if (password.length < 6) { showToast(t().needPw); pwEl.focus(); return; }
+  btn.disabled = true;
+  try {
+    const chk = await fetch(`${SB_URL}/rest/v1/nh_members?username=eq.${encodeURIComponent(username)}&select=username`, { headers: { apikey: SB_KEY } });
+    const rows = chk.ok ? await chk.json() : [];
+    if (Array.isArray(rows) && rows.length) { showToast(t().idTaken); return; }
+    const res = await fetch(`${SB_URL}/auth/v1/signup`, {
+      method: 'POST',
+      headers: { apikey: SB_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: memberEmail(username), password })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.access_token || !data.user) {
+      const msg = (data && (data.msg || data.error_description || data.message)) || '';
+      showToast(/already|exists/i.test(msg) ? t().idTaken : t().badLogin);
+      return;
+    }
+    await fetch(`${SB_URL}/rest/v1/nh_members`, {
+      method: 'POST',
+      headers: { apikey: SB_KEY, Authorization: `Bearer ${data.access_token}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify({ id: data.user.id, username })
+    });
+    saveAuthSession({ access_token: data.access_token, refresh_token: data.refresh_token, expires_at: data.expires_at, uid: data.user.id, username });
+    idEl.value = ''; pwEl.value = '';
+    showToast(t().signupOk);
+    renderAccount();
+    await fetchMyQuestions();
+    await fetchMembers();
+  } catch (e) {
+    showToast(t().badLogin);
+  } finally {
+    btn.disabled = false;
+  }
+};
+
+document.getElementById('btn-login').onclick = async () => {
+  const idEl = document.getElementById('acct-id');
+  const pwEl = document.getElementById('acct-pw');
+  const btn = document.getElementById('btn-login');
+  const username = (idEl.value || '').trim().toLowerCase();
+  const password = pwEl.value || '';
+  if (!username) { showToast(t().needId); idEl.focus(); return; }
+  if (!password) { showToast(t().needPw); pwEl.focus(); return; }
+  btn.disabled = true;
+  try {
+    const res = await fetch(`${SB_URL}/auth/v1/token?grant_type=password`, {
+      method: 'POST',
+      headers: { apikey: SB_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: memberEmail(username), password })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.access_token || !data.user) { showToast(t().badLogin); return; }
+    let uname = username;
+    try {
+      const q = await fetch(`${SB_URL}/rest/v1/nh_members?id=eq.${encodeURIComponent(data.user.id)}&select=username`, { headers: { apikey: SB_KEY } });
+      if (q.ok) { const rr = await q.json(); if (Array.isArray(rr) && rr[0] && rr[0].username) uname = rr[0].username; }
+    } catch (e) {}
+    saveAuthSession({ access_token: data.access_token, refresh_token: data.refresh_token, expires_at: data.expires_at, uid: data.user.id, username: uname });
+    idEl.value = ''; pwEl.value = '';
+    showToast(t().loginOk);
+    renderAccount();
+    await fetchMyQuestions();
+  } catch (e) {
+    showToast(t().badLogin);
+  } finally {
+    btn.disabled = false;
+  }
+};
+
+document.getElementById('btn-logout').onclick = () => {
+  saveAuthSession(null);
+  myQuestions = null;
+  askOpenId = null;
+  showToast(t().logoutOk);
+  renderAccount();
+};
+
+loadAuthSession();
 renderAll();
 fetchRemotePosts();
+fetchMembers();
+if (authSession) fetchMyQuestions();
 </script>
 </body>
 </html>

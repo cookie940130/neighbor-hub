@@ -224,6 +224,35 @@
     }
   }
 
+  .acct-fold {
+    margin-top: 14px;
+    padding: 0;
+    overflow: hidden;
+  }
+  .acct-fold summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .acct-fold summary::-webkit-details-marker { display: none; }
+  .acct-fold summary::after {
+    content: '▾';
+    font-size: 12px;
+    color: var(--muted);
+    transition: transform .18s ease;
+  }
+  .acct-fold[open] summary::after { transform: rotate(180deg); }
+  .acct-fold-body {
+    padding: 12px 16px 16px;
+    border-top: 1px solid var(--line);
+  }
   .card {
     background: var(--card);
     border-radius: 20px;
@@ -817,39 +846,42 @@
       <button class="btn primary" id="btn-submit-post" type="button">글 올리기</button>
     </div>
 
-    <article class="card" id="acct-card">
-      <h3 class="card-title" id="t-acct-title">내 아이디 · 받은 질문</h3>
-      <p class="card-desc" id="t-acct-sub"></p>
-      <div id="acct-guest">
-        <input class="field" id="acct-id" autocomplete="username" placeholder="아이디 (영문·숫자 3~20자)">
-        <input class="field" id="acct-pw" type="password" autocomplete="current-password" placeholder="비밀번호 (6자 이상)">
-        <div class="card-actions" style="justify-content:flex-start">
-          <button class="btn primary" id="btn-login" type="button">로그인</button>
-          <button class="btn" id="btn-signup" type="button">가입하기</button>
-        </div>
-      </div>
-      <div id="acct-user" class="hidden">
-        <div class="info-lines" style="margin-top:6px">
-          <div><strong id="acct-username"></strong> <span class="tag" id="acct-badge"></span></div>
-        </div>
-        <div class="card-actions" style="justify-content:flex-start">
-          <button class="btn small" id="btn-logout" type="button">로그아웃</button>
-        </div>
-        <h4 class="card-title" style="font-size:15px;margin-top:12px" id="t-myq-title">받은 질문함</h4>
-        <div id="q-list"></div>
-      </div>
-    </article>
-
-    <article class="card" id="members-card">
-      <h3 class="card-title" id="t-members-title">회원에게 비공개 질문 보내기</h3>
-      <div id="members-list"></div>
-    </article>
-
     <div class="strip-wrap">
       <div class="strip" id="board-area-strip"></div>
     </div>
 
     <div class="grid" id="posts-list"></div>
+
+    <details class="card acct-fold" id="acct-fold">
+      <summary id="t-acct-fold">🔒 내 질문함 열기 · 로그인/가입 (선택)</summary>
+      <div class="acct-fold-body" id="acct-card">
+        <h3 class="card-title" id="t-acct-title">내 아이디 · 받은 질문</h3>
+        <p class="card-desc" id="t-acct-sub"></p>
+        <div id="acct-guest">
+          <input class="field" id="acct-id" autocomplete="username" placeholder="아이디 (영문·숫자 3~20자)">
+          <input class="field" id="acct-pw" type="password" autocomplete="current-password" placeholder="비밀번호 (6자 이상)">
+          <div class="card-actions" style="justify-content:flex-start">
+            <button class="btn primary" id="btn-login" type="button">로그인</button>
+            <button class="btn" id="btn-signup" type="button">가입하기</button>
+          </div>
+        </div>
+        <div id="acct-user" class="hidden">
+          <div class="info-lines" style="margin-top:6px">
+            <div><strong id="acct-username"></strong> <span class="tag" id="acct-badge"></span></div>
+          </div>
+          <div class="card-actions" style="justify-content:flex-start">
+            <button class="btn small" id="btn-logout" type="button">로그아웃</button>
+          </div>
+          <h4 class="card-title" style="font-size:15px;margin-top:12px" id="t-myq-title">받은 질문함</h4>
+          <div id="q-list"></div>
+        </div>
+      </div>
+    </details>
+
+    <article class="card hidden" id="members-card" style="margin-top:12px">
+      <h3 class="card-title" id="t-members-title">회원에게 비공개 질문 보내기</h3>
+      <div id="members-list"></div>
+    </article>
   </section>
 
   <!-- VIEW: PROMO -->
@@ -951,6 +983,7 @@ const UI = {
     empty: '조건에 맞는 항목이 아직 없어요.',
     deletePost: '삭제',
     deleted: '삭제했어요.',
+    acctFold: '🔒 내 질문함 열기 · 로그인/가입 (선택)',
     acctTitle: '내 아이디 · 받은 질문',
     acctSub: '아이디와 비밀번호(6자 이상)로 가입해 보세요. 로그인하면 누구나 나에게만 보이는 비공개 질문을 보낼 수 있고, 받은 질문은 나만 볼 수 있어요.',
     idPh: '아이디 (영문·숫자 3~20자)',
@@ -1032,6 +1065,7 @@ const UI = {
     empty: 'No items match this filter yet.',
     deletePost: 'Delete',
     deleted: 'Deleted.',
+    acctFold: '🔒 Open my inbox · Login / Sign up (optional)',
     acctTitle: 'My ID · Private Questions',
     acctSub: 'Create an ID and password (6+ characters). Once logged in, anyone can send you private questions — only you can read them.',
     idPh: 'ID (letters/numbers, 3–20)',
@@ -1113,6 +1147,7 @@ const UI = {
     empty: 'Hozircha bu filtr bo‘yicha natija yo‘q.',
     deletePost: "O'chirish",
     deleted: "O'chirildi.",
+    acctFold: '🔒 Shaxsiy qutini ochish · Kirish (ixtiyoriy)',
     acctTitle: 'Mening ID · Shaxsiy savollar',
     acctSub: 'ID va parol (6+ belgi) bilan ro‘yxatdan o‘ting. Kirgandan so‘ng istalgan kishi sizga faqat siz ko‘radigan shaxsiy savol yuborishi mumkin.',
     idPh: 'ID (harf/raqam, 3–20)',
@@ -1194,6 +1229,7 @@ const UI = {
     empty: 'এই ফিল্টারে কোনো তথ্য পাওয়া যায়নি।',
     deletePost: 'মুছুন',
     deleted: 'মুছে ফেলা হয়েছে।',
+    acctFold: '🔒 আমার ইনবক্স খুলুন · লগইন (ঐচ্ছিক)',
     acctTitle: 'আমার আইডি · ব্যক্তিগত প্রশ্ন',
     acctSub: 'আইডি ও পাসওয়ার্ড (৬+ অক্ষর) দিয়ে সাইন আপ করুন। লগইন করলে যে কেউ আপনাকে শুধু আপনি দেখতে পাবেন এমন ব্যক্তিগত প্রশ্ন পাঠাতে পারবে।',
     idPh: 'আইডি (ইংরেজি অক্ষর/সংখ্যা, ৩–২০)',
@@ -1275,6 +1311,7 @@ const UI = {
     empty: 'Chưa có mục nào khớp bộ lọc.',
     deletePost: 'Xóa',
     deleted: 'Đã xóa.',
+    acctFold: '🔒 Mở hộp thư riêng · Đăng nhập (tùy chọn)',
     acctTitle: 'ID của tôi · Câu hỏi riêng tư',
     acctSub: 'Tạo ID và mật khẩu (từ 6 ký tự). Sau khi đăng nhập, mọi người có thể gửi câu hỏi riêng tư — chỉ bạn mới đọc được.',
     idPh: 'ID (chữ/số, 3–20)',
@@ -2529,7 +2566,9 @@ function renderAccount() {
   const guest = document.getElementById('acct-guest');
   const userEl = document.getElementById('acct-user');
   if (!guest || !userEl) return;
+  const fold = document.getElementById('acct-fold');
   if (authSession) {
+    if (fold) fold.open = true;
     guest.classList.add('hidden');
     userEl.classList.remove('hidden');
     document.getElementById('acct-username').textContent = authSession.username;
@@ -2556,6 +2595,8 @@ function renderMembers() {
   const el = document.getElementById('members-list');
   if (!el) return;
   const members = (Array.isArray(memberList) ? memberList : []).filter(m => m && m.id && m.username);
+  const card = document.getElementById('members-card');
+  if (card) card.classList.toggle('hidden', !members.length);
   if (!members.length) {
     el.innerHTML = `<div class="empty">${esc(u.membersEmpty)}</div>`;
     return;
@@ -2717,6 +2758,7 @@ function renderText() {
   document.getElementById('tab-bus').textContent = u.tabBus;
   document.getElementById('tab-board').textContent = u.tabBoard;
   document.getElementById('tab-promo').textContent = u.tabPromo;
+  document.getElementById('t-acct-fold').textContent = u.acctFold;
   document.getElementById('t-acct-title').textContent = u.acctTitle;
   document.getElementById('t-acct-sub').textContent = u.acctSub;
   document.getElementById('acct-id').placeholder = u.idPh;

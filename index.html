@@ -679,6 +679,19 @@
     margin-top: 12px;
     padding: 0 4px;
   }
+  .contact-card {
+    margin-top: 12px;
+    background: var(--card);
+    border-radius: 16px;
+    padding: 12px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 12px;
+  }
+  .contact-card span { font-size: 12px; font-weight: 600; color: var(--quiet); }
+  .contact-card a { font-size: 14px; font-weight: 700; color: var(--green); text-decoration: none; word-break: break-all; }
   .hidden { display: none !important; }
 </style>
 </head>
@@ -707,6 +720,11 @@
         <div class="stat"><b id="stat-places">10</b><span id="t-stat-places">등록 장소</span></div>
       </div>
     </div>
+
+    <article class="contact-card">
+      <span id="t-contact-label">광고·제휴·제보 문의</span>
+      <a href="mailto:neighborhub.hwaseong@gmail.com">neighborhub.hwaseong@gmail.com</a>
+    </article>
 
     <div class="filters">
       <div class="strip" id="area-strip"></div>
@@ -898,6 +916,7 @@ const UI = {
     copyAddr: '주소 복사',
     copied: '복사했어요!',
     infoNote: '방문 전 전화로 영업시간을 한 번 확인해 주세요. (통계 출처: 화성특례시청 · 행안부 2025.11 기준)',
+    contactLabel: '광고·제휴·제보 문의',
     boardTitle: '동네 질문·소통 게시판',
     boardSub: '병원, 마트, 버스 막차, 생활 팁을 모국어로 편하게 물어보세요. 게시글은 실시간으로 모두에게 공유돼요.',
     nickPh: '닉네임 (예: Aziz)',
@@ -978,6 +997,7 @@ const UI = {
     copyAddr: 'Copy address',
     copied: 'Copied!',
     infoNote: 'Please call ahead to confirm opening hours. (Stats: Hwaseong City / MOIS Nov 2025)',
+    contactLabel: 'Ads, partnerships & tips',
     boardTitle: 'Local Q&A Community',
     boardSub: 'Ask about clinics, halal marts, last buses, and life tips in your language. Posts are shared live with everyone.',
     nickPh: 'Nickname (e.g., Aziz)',
@@ -1058,6 +1078,7 @@ const UI = {
     copyAddr: 'Manzil nusxa',
     copied: 'Nusxa olindi!',
     infoNote: 'Borishdan oldin ish vaqtini telefon orqali tekshiring. (Statistika: Hwaseong / MOIS 2025.11)',
+    contactLabel: 'Reklama, hamkorlik va takliflar',
     boardTitle: 'Mahalliy savol-javob taxtasi',
     boardSub: 'Shifoxona, do‘kon, oxirgi avtobus haqida o‘z tilingizda so‘rang. E’lonlar hamma uchun jonli ulashiladi.',
     nickPh: 'Ism (masalan: Aziz)',
@@ -1138,6 +1159,7 @@ const UI = {
     copyAddr: 'ঠিকানা কপি',
     copied: 'কপি হয়েছে!',
     infoNote: 'যাওয়ার আগে ফোনে সময় নিশ্চিত করে নিন। (তথ্য: হোয়াসং সিটি · ২০২৫.১১)',
+    contactLabel: 'বিজ্ঞাপন, পার্টনারশিপ ও তথ্য যোগাযোগ',
     boardTitle: 'স্থানীয় প্রশ্ন-উত্তর বোর্ড',
     boardSub: 'হাসপাতাল, বাজার, শেষ বাসের সময় নিজের ভাষায় জিজ্ঞাসা করুন। পোস্ট সবাই সঙ্গে সঙ্গে দেখতে পায়।',
     nickPh: 'নাম (যেমন: রাহিম)',
@@ -1218,6 +1240,7 @@ const UI = {
     copyAddr: 'Sao chép ĐC',
     copied: 'Đã sao chép!',
     infoNote: 'Vui lòng gọi trước để xác nhận giờ mở cửa. (Số liệu: Hwaseong / MOIS 11/2025)',
+    contactLabel: 'Quảng cáo, hợp tác & góp ý',
     boardTitle: 'Bảng hỏi đáp địa phương',
     boardSub: 'Hỏi về bệnh viện, siêu thị, chuyến xe buýt cuối bằng ngôn ngữ của bạn. Bài đăng được chia sẻ trực tiếp với mọi người.',
     nickPh: 'Tên (vd: Minh)',
@@ -2677,6 +2700,7 @@ function renderText() {
   document.getElementById('t-stat-namyang').textContent = u.statNamyang;
   document.getElementById('t-stat-places').textContent = u.statPlaces;
   document.getElementById('t-info-note').textContent = u.infoNote;
+  document.getElementById('t-contact-label').textContent = u.contactLabel;
   document.getElementById('t-board-title').textContent = u.boardTitle;
   document.getElementById('t-board-sub').textContent = u.boardSub;
   document.getElementById('post-author').placeholder = u.nickPh;

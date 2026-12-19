@@ -476,6 +476,47 @@
     color: var(--quiet);
     font-size: 12px;
   }
+  /* QR card (promo tab) */
+  .qr-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+  .qr-box {
+    width: 144px;
+    height: 144px;
+    flex-shrink: 0;
+    padding: 8px;
+    background: #FFFFFF;
+    border-radius: 14px;
+    box-shadow: 0 0 0 1px var(--fill-strong);
+  }
+  .qr-box img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    image-rendering: pixelated;
+  }
+  .qr-info {
+    flex: 1 1 180px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .qr-url {
+    font-size: 12px;
+    color: var(--quiet);
+    word-break: break-all;
+  }
+  .qr-info .btn {
+    flex: 0 0 auto;
+    min-width: 0;
+    margin-top: 2px;
+  }
   /* Transfer guide */
   .sec-title {
     font-size: 16px;
@@ -710,6 +751,16 @@
       <div class="hero-title" id="t-promo-title">초기 홍보 · 테스트 키트</div>
       <div class="hero-sub" id="t-promo-sub">앱을 스토어에 올리기 전에 공단 페이스북·텔레그램·오픈채팅에 바로 뿌려 반응을 확인해 보세요.</div>
     </div>
+
+    <article class="card qr-card">
+      <div class="qr-box"><img id="qr-img" alt="Neighbor Hub QR" width="128" height="128"></div>
+      <div class="qr-info">
+        <h3 class="card-title" id="t-qr-title">QR 코드</h3>
+        <p class="card-desc" id="t-qr-desc">이 QR을 공단 게시판·기숙사·할랄마트에 붙이면 설치 없이 바로 열려요.</p>
+        <div class="qr-url selectable">https://cookie940130.github.io/neighbor-hub/</div>
+        <a class="btn primary" id="qr-save" download="neighbor-hub-qr.png">QR 이미지 저장</a>
+      </div>
+    </article>
 
     <div class="grid" id="promo-list"></div>
   </section>
@@ -1158,6 +1209,35 @@ const TR_UI = {
 };
 Object.keys(TR_UI).forEach(l => Object.assign(UI[l], TR_UI[l]));
 
+const QR_UI = {
+  ko: {
+    qrTitle: 'QR 코드',
+    qrDesc: '이 QR을 공단 게시판·기숙사·할랄마트에 붙이면 설치 없이 바로 열려요.',
+    qrSave: 'QR 이미지 저장'
+  },
+  en: {
+    qrTitle: 'QR code',
+    qrDesc: 'Put this QR on factory boards, dorms, or halal marts — it opens right away with no install.',
+    qrSave: 'Save QR image'
+  },
+  uz: {
+    qrTitle: 'QR kod',
+    qrDesc: 'Bu QR-ni zavod taxtalari, yotoqxona yoki halol do‘konlarga joylashtirsangiz, o‘rnatishsiz darhol ochiladi.',
+    qrSave: 'QR rasmni saqlash'
+  },
+  bn: {
+    qrTitle: 'QR কোড',
+    qrDesc: 'এই QR ফ্যাক্টরি বোর্ড, ডরমিটরি বা হালাল মার্টে লাগালে ইনস্টল ছাড়াই সঙ্গে সঙ্গে খুলবে।',
+    qrSave: 'QR ছবি সেভ করুন'
+  },
+  vi: {
+    qrTitle: 'Mã QR',
+    qrDesc: 'Dán mã QR này lên bảng tin nhà máy, ký túc xá hoặc cửa hàng halal — mở ngay, không cần cài đặt.',
+    qrSave: 'Lưu ảnh QR'
+  }
+};
+Object.keys(QR_UI).forEach(l => Object.assign(UI[l], QR_UI[l]));
+
 const PLACES = [
   {
     id: 'hwaseong-center',
@@ -1451,27 +1531,27 @@ const PROMO_ITEMS = [
   {
     id: 'promo-ko',
     title: '🇰🇷 한국어 · 운영자 안내용',
-    body: '안녕하세요! 향남·남양·수원 공단 노선을 다니는 버스 기사입니다.\n외국인 근로자분들이 자주 찾으시는 할랄 마트·식당, 지원센터, 외국어 통신 매장, 병원/막차 정보를 한곳에 모은 무료 웹페이지를 준비 중입니다.\n설치 없이 링크로 바로 열리니 필요하신 정보나 불편한 점 편하게 남겨 주세요!'
+    body: '안녕하세요! 향남·남양·수원 공단 노선을 다니는 버스 기사입니다.\n외국인 근로자분들이 자주 찾으시는 할랄 마트·식당, 지원센터, 외국어 통신 매장, 병원/막차 정보를 한곳에 모은 무료 웹페이지를 준비 중입니다.\n설치 없이 링크로 바로 열리니 필요하신 정보나 불편한 점 편하게 남겨 주세요!\n👉 https://cookie940130.github.io/neighbor-hub/'
   },
   {
     id: 'promo-en',
     title: '🌍 English (Facebook / Telegram)',
-    body: 'Hi neighbors in Hyangnam, Namyang & Suwon! 👋\nI drive a local city bus route here and made a free mobile guide for foreign workers — halal marts & restaurants, welfare centers, foreign-friendly mobile shops, and a Q&A board.\nNo app download needed. Tell us what clinic, bus, or life info you need most!'
+    body: 'Hi neighbors in Hyangnam, Namyang & Suwon! 👋\nI drive a local city bus route here and made a free mobile guide for foreign workers — halal marts & restaurants, welfare centers, foreign-friendly mobile shops, and a Q&A board.\nNo app download needed. Tell us what clinic, bus, or life info you need most!\n👉 https://cookie940130.github.io/neighbor-hub/'
   },
   {
     id: 'promo-uz',
     title: "🇺🇿 O'zbekcha (Telegram / Facebook)",
-    body: "Assalomu alaykum, Hyangnam, Namyang va Suvondagi yurtdoshlar!\nShu yo'nalishdagi avtobus haydovchisiman. Sizlar uchun halol do'konlar, oshxonalar, yordam markazlari va savol-javob sahifasini bepul tayyorlayapman.\nIlova yuklash shart emas! Qaysi ma'lumot (shifoxona, dorixona, avtobus vaqti) eng kerakligini yozib qoldiring."
+    body: "Assalomu alaykum, Hyangnam, Namyang va Suvondagi yurtdoshlar!\nShu yo'nalishdagi avtobus haydovchisiman. Sizlar uchun halol do'konlar, oshxonalar, yordam markazlari va savol-javob sahifasini bepul tayyorlayapman.\nIlova yuklash shart emas! Qaysi ma'lumot (shifoxona, dorixona, avtobus vaqti) eng kerakligini yozib qoldiring.\n👉 https://cookie940130.github.io/neighbor-hub/"
   },
   {
     id: 'promo-bn',
     title: '🇧🇩 বাংলা (Facebook / WhatsApp)',
-    body: 'আসসালামু আলাইকুম, হ্যাংনাম·নাম্যাং·সুওনের ভাইয়েরা!\nআমি এই রুটের একজন লোকাল বাস ড্রাইভার। প্রবাসী কর্মীদের জন্য হালাল দোকান, রেস্টুরেন্ট, সহায়তা কেন্দ্র ও প্রশ্ন-উত্তরের একটি ফ্রি ওয়েব গাইড তৈরি করছি।\nঅ্যাপ ডাউনলোড করার দরকার নেই। আপনাদের কোন তথ্য (হাসপাতাল, বাসের সময়, বাজার) বেশি দরকার জানাবেন!'
+    body: 'আসসালামু আলাইকুম, হ্যাংনাম·নাম্যাং·সুওনের ভাইয়েরা!\nআমি এই রুটের একজন লোকাল বাস ড্রাইভার। প্রবাসী কর্মীদের জন্য হালাল দোকান, রেস্টুরেন্ট, সহায়তা কেন্দ্র ও প্রশ্ন-উত্তরের একটি ফ্রি ওয়েব গাইড তৈরি করছি।\nঅ্যাপ ডাউনলোড করার দরকার নেই। আপনাদের কোন তথ্য (হাসপাতাল, বাসের সময়, বাজার) বেশি দরকার জানাবেন!\n👉 https://cookie940130.github.io/neighbor-hub/'
   },
   {
     id: 'promo-vi',
     title: '🇻🇳 Tiếng Việt (Facebook / Zalo)',
-    body: 'Xin chào cộng đồng tại Hyangnam, Namyang & Suwon!\nTôi là tài xế xe buýt tuyến này và đang làm một trang web miễn phí tổng hợp trung tâm hỗ trợ, cửa hàng thực phẩm, viễn thông và bảng hỏi đáp địa phương.\nKhông cần tải app! Bạn cần thêm thông tin gì (bệnh viện, hiệu thuốc, giờ xe buýt) hãy bình luận nhé!'
+    body: 'Xin chào cộng đồng tại Hyangnam, Namyang & Suwon!\nTôi là tài xế xe buýt tuyến này và đang làm một trang web miễn phí tổng hợp trung tâm hỗ trợ, cửa hàng thực phẩm, viễn thông và bảng hỏi đáp địa phương.\nKhông cần tải app! Bạn cần thêm thông tin gì (bệnh viện, hiệu thuốc, giờ xe buýt) hãy bình luận nhé!\n👉 https://cookie940130.github.io/neighbor-hub/'
   }
 ];
 
@@ -1975,6 +2055,20 @@ function showToast(msg) {
 
 const SB_URL = 'https://tuxyuntnbhpgvxfmphrz.supabase.co';
 const SB_KEY = 'sb_publishable_cD9E_oGdCsrQvjYn60ttjA_cEDTLdl_';
+
+const QR_B64 = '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';
+(function initQR() {
+  const img = document.getElementById('qr-img');
+  if (!img) return;
+  img.src = 'data:image/png;base64,' + QR_B64;
+  try {
+    const bin = atob(QR_B64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const link = document.getElementById('qr-save');
+    if (link) link.href = URL.createObjectURL(new Blob([bytes], { type: 'image/png' }));
+  } catch (e) {}
+})();
 let remotePosts = null;
 let sbError = false;
 
@@ -2089,6 +2183,9 @@ function renderText() {
   document.getElementById('t-tr-night-title').textContent = u.trNightTitle;
   document.getElementById('t-tr-night-body').textContent = u.trNightBody;
   document.getElementById('t-tr-note').textContent = u.trNote;
+  document.getElementById('t-qr-title').textContent = u.qrTitle;
+  document.getElementById('t-qr-desc').textContent = u.qrDesc;
+  document.getElementById('qr-save').textContent = u.qrSave;
 
   // Update selects
   const areaSel = document.getElementById('post-area');

@@ -798,7 +798,7 @@
   <section id="view-board" class="hidden">
     <div class="compose-card">
       <div class="hero-title" id="t-board-title">동네 질문·소통 게시판</div>
-      <div class="hero-sub" id="t-board-sub">병원, 마트, 버스 막차, 생활 팁을 모국어로 편하게 물어보세요. (시제품에서는 기기에 저장돼요)</div>
+      <div class="hero-sub" id="t-board-sub">병원, 마트, 버스 막차, 생활 팁을 모국어로 편하게 물어보세요. 게시글은 실시간으로 모두에게 공유돼요.</div>
       <div class="compose-row">
         <select class="field" id="post-area">
           <option value="hyangnam">향남</option>
@@ -2693,7 +2693,12 @@ function renderText() {
   const u = t();
   document.getElementById('t-app-title').textContent = u.appTitle;
   document.getElementById('t-app-sub').textContent = u.appSub;
-  document.getElementById('t-proto').textContent = u.proto;
+  const protoBadge = document.getElementById('t-proto');
+  if (protoBadge && typeof sbError !== 'undefined') {
+    protoBadge.textContent = sbError ? '오프라인 보기' : '● 실시간 DB';
+    protoBadge.style.background = sbError ? 'var(--amber-bg)' : 'var(--green-bg)';
+    protoBadge.style.color = sbError ? 'var(--amber)' : 'var(--green)';
+  }
   document.getElementById('t-hero-title').textContent = u.heroTitle;
   document.getElementById('t-hero-sub').textContent = u.heroSub;
   document.getElementById('t-stat-hyangnam').textContent = u.statHyangnam;

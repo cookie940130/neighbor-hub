@@ -603,13 +603,13 @@
   }
 
   /* Shorts (9:16 vertical cards) */
-  .shorts-wrap { max-width: 430px; margin: 0 auto; }
+  .shorts-wrap { width: 100%; max-width: 340px; max-width: min(340px, calc((100vh - 280px) * 9 / 16)); margin: 0 auto; }
   .shorts-head { margin: 4px 4px 12px; }
   .shorts-head .hero-title { margin-bottom: 4px; }
   .shorts-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; border-radius: 26px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .shorts-track::-webkit-scrollbar { display: none; }
   .short-card {
-    position: relative; flex: 0 0 100%; width: 100%; aspect-ratio: 9 / 16; max-height: 76vh;
+    position: relative; flex: 0 0 100%; width: 100%; aspect-ratio: 9 / 16;
     scroll-snap-align: center; border-radius: 26px; overflow: hidden;
     display: flex; flex-direction: column; padding: 18px 18px 16px;
     color: #fff; background: var(--sf-grad, linear-gradient(160deg, #0f7a52, #0a4b36));

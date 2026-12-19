@@ -423,13 +423,13 @@
     width: 100%;
     max-width: 960px;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 6px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
   }
   .tab-btn {
     min-height: 48px;
     border-radius: 14px;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
     color: var(--quiet);
     background: transparent;
@@ -476,6 +476,81 @@
     color: var(--quiet);
     font-size: 12px;
   }
+  /* Transfer guide */
+  .sec-title {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    margin: 18px 4px 10px;
+  }
+  .trip-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .trip-total {
+    text-align: right;
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+  .trip-total b {
+    display: block;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .trip-total span {
+    display: block;
+    font-size: 12px;
+    color: var(--quiet);
+    margin-top: 3px;
+    white-space: nowrap;
+  }
+  .legs {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .leg {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr) auto;
+    gap: 9px;
+    align-items: start;
+  }
+  .leg-k {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 6px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    background: var(--fill);
+    color: var(--quiet);
+    margin-top: 1px;
+  }
+  .leg-k.bus { background: var(--green-bg); color: var(--green); }
+  .leg-k.subway { background: var(--blue-bg); color: var(--blue); }
+  .leg-k.transfer { background: var(--amber-bg); color: var(--amber); }
+  .leg-main { min-width: 0; }
+  .leg-main b { display: block; font-size: 14px; font-weight: 700; line-height: 1.35; }
+  .leg-main span { display: block; font-size: 12.5px; color: var(--quiet); line-height: 1.4; margin-top: 1px; }
+  .leg-min { font-size: 12px; color: var(--quiet); white-space: nowrap; text-align: right; padding-top: 2px; }
+  .diff-line {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    background: var(--amber-bg);
+    color: var(--amber);
+  }
+  .diff-line.same { background: var(--fill); color: var(--quiet); }
+  .diff-line.faster { background: var(--green-bg); color: var(--green); }
   .tab-btn.active {
     background: var(--fill);
     color: var(--text);
@@ -574,6 +649,31 @@
     <p class="note" id="t-bus-note">노선 개편·도로 사정으로 시간이 달라질 수 있어요. 출발 전 실시간 위치는 경기버스정보/네이버·카카오맵에서 확인해 주세요.</p>
   </section>
 
+  <!-- VIEW: TRANSFER -->
+  <section id="view-transfer" class="hidden">
+    <div class="hero">
+      <div class="hero-title" id="t-tr-title">버스 → 지하철 환승 가이드</div>
+      <div class="hero-sub" id="t-tr-sub">어디서 갈아타는지, 어느 쪽이 더 빠른지 목적지별로 비교했어요.</div>
+    </div>
+
+    <div class="filters">
+      <div class="strip" id="tr-from-strip"></div>
+      <div class="strip" id="tr-dest-strip"></div>
+    </div>
+
+    <div id="tr-result"></div>
+
+    <h2 class="sec-title" id="t-tr-hub-title">어디서 갈아타나요?</h2>
+    <div class="grid two" id="tr-hubs"></div>
+
+    <article class="card" style="margin-top:12px">
+      <h3 class="card-title" id="t-tr-night-title">🌙 밤에 사당역에 내리면</h3>
+      <p class="card-desc" id="t-tr-night-body"></p>
+    </article>
+
+    <p class="note" id="t-tr-note"></p>
+  </section>
+
   <!-- VIEW: BOARD -->
   <section id="view-board" class="hidden">
     <div class="compose-card">
@@ -619,6 +719,7 @@
   <div class="tab-inner">
     <button class="tab-btn active" data-tab="info" id="tab-info" type="button">생활정보</button>
     <button class="tab-btn" data-tab="bus" id="tab-bus" type="button">버스·막차</button>
+    <button class="tab-btn" data-tab="transfer" id="tab-transfer" type="button">환승</button>
     <button class="tab-btn" data-tab="board" id="tab-board" type="button">소통</button>
     <button class="tab-btn" data-tab="promo" id="tab-promo" type="button">홍보문구</button>
   </div>
@@ -912,6 +1013,150 @@ const UI = {
     deleted: 'Đã xóa.'
   }
 };
+
+const TR_UI = {
+  ko: {
+    tabTransfer: '환승',
+    trTitle: '버스 → 지하철 환승 가이드',
+    trSub: '어디서 갈아타는지, 어느 쪽이 더 빠른지 목적지별로 비교했어요.',
+    trBest: '추천 길',
+    trAlt: '다른 길',
+    trLegBus: '버스',
+    trLegSubway: '지하철',
+    trLegTransfer: '환승',
+    trLegWalk: '도보',
+    trMin: '분',
+    trStops: '정거장',
+    trAbout: '약',
+    trSubwayChange: '지하철로 갈아타요',
+    trBusChange: '버스로 갈아타요',
+    trSadangExit: '9번 출구 쪽에 내려 8번 출구로 내려가요',
+    trHubTitle: '어디서 갈아타나요?',
+    trHubBuses: '타는 버스',
+    trHubStop: '내리는 곳',
+    trHubHow: '갈아타는 법',
+    trHubTip: '팁',
+    trNightTitle: '🌙 밤에 사당역에 내리면',
+    trNightBody: '4호선 서울역 방면 막차는 평일 사당역 00:30, 토요일·공휴일은 23:28이에요. 주말 밤에는 지하철이 먼저 끊길 수 있으니 버스 막차는 서둘러 타세요.',
+    trNote: '2026년 12월 19일 오후 Google 지도 경로와 국토교통부 지하철 시간표 기준이에요. 교통 상황에 따라 실제 시간은 달라질 수 있어요.',
+    trSimilar: '비슷해요',
+    trSlower: '{n}분 더 걸려요',
+    trFaster: '{n}분 더 빨라요'
+  },
+  en: {
+    tabTransfer: 'Transfer',
+    trTitle: 'Bus → Subway Transfer Guide',
+    trSub: 'Where to change and which way is faster, compared for each destination.',
+    trBest: 'Recommended',
+    trAlt: 'Other route',
+    trLegBus: 'Bus',
+    trLegSubway: 'Subway',
+    trLegTransfer: 'Transfer',
+    trLegWalk: 'Walk',
+    trMin: 'min',
+    trStops: 'stops',
+    trAbout: 'about',
+    trSubwayChange: 'Change to the subway',
+    trBusChange: 'Change to the bus',
+    trSadangExit: 'Get off by Exit 9, then go down through Exit 8',
+    trHubTitle: 'Where do I change?',
+    trHubBuses: 'Buses',
+    trHubStop: 'Get off at',
+    trHubHow: 'How to change',
+    trHubTip: 'Tip',
+    trNightTitle: '🌙 Arriving at Sadang at night',
+    trNightBody: 'The last Line 4 train toward Seoul leaves Sadang at 00:30 on weekdays and 23:28 on Saturdays and holidays. On weekend nights the subway can end before the last bus arrives — leave a little early.',
+    trNote: 'Based on Google Maps routes and MOLIT subway timetables, afternoon of Dec 19, 2026. Actual times vary with traffic.',
+    trSimilar: 'About the same',
+    trSlower: '{n} min slower',
+    trFaster: '{n} min faster'
+  },
+  uz: {
+    tabTransfer: 'Almashish',
+    trTitle: 'Avtobus → metroga o‘tish qo‘llanmasi',
+    trSub: 'Qayerda almashish va qaysi yo‘l tezroq — har bir manzil uchun solishtirildi.',
+    trBest: 'Tavsiya etilgan',
+    trAlt: 'Boshqa yo‘l',
+    trLegBus: 'Avtobus',
+    trLegSubway: 'Metro',
+    trLegTransfer: 'Almashish',
+    trLegWalk: 'Piyoda',
+    trMin: 'daq.',
+    trStops: 'bekat',
+    trAbout: 'taxminan',
+    trSubwayChange: 'Metroga o‘ting',
+    trBusChange: 'Avtobusga o‘ting',
+    trSadangExit: '9-chiqish tomonida tushing, so‘ng 8-chiqish orqali pastga tushing',
+    trHubTitle: 'Qayerda almashaman?',
+    trHubBuses: 'Avtobuslar',
+    trHubStop: 'Tushish joyi',
+    trHubHow: 'Qanday o‘tish',
+    trHubTip: 'Maslahat',
+    trNightTitle: '🌙 Kechqurun Sadangda tushsangiz',
+    trNightBody: '4-liniyaning Seul tomonidagi oxirgi poyezdi Sadangdan ish kunlari 00:30, shanba va bayramlarda 23:28 da ketadi. Dam olish kechalarida metro erta tugashi mumkin — shoshiling.',
+    trNote: '2026-yil 19-dekabr tushdan keyin Google Maps yo‘nalishlari va Koreya MOLIT metro jadvali asosida. Haqiqiy vaqt tirbandlikka qarab farq qiladi.',
+    trSimilar: 'Deyarli bir xil',
+    trSlower: '{n} daqiqa ko‘proq',
+    trFaster: '{n} daqiqa tezroq'
+  },
+  bn: {
+    tabTransfer: 'ট্রান্সফার',
+    trTitle: 'বাস → সাবওয়ে ট্রান্সফার গাইড',
+    trSub: 'কোথায় বদলাবেন আর কোন পথ দ্রুত — গন্তব্য অনুযায়ী তুলনা।',
+    trBest: 'প্রস্তাবিত পথ',
+    trAlt: 'অন্য পথ',
+    trLegBus: 'বাস',
+    trLegSubway: 'সাবওয়ে',
+    trLegTransfer: 'ট্রান্সফার',
+    trLegWalk: 'হাঁটা',
+    trMin: 'মিনিট',
+    trStops: 'স্টপ',
+    trAbout: 'প্রায়',
+    trSubwayChange: 'সাবওয়েতে বদলান',
+    trBusChange: 'বাসে বদলান',
+    trSadangExit: '৯ নম্বর এক্সিটের পাশে নামুন, তারপর ৮ নম্বর এক্সিট দিয়ে নিচে যান',
+    trHubTitle: 'কোথায় বদলাবেন?',
+    trHubBuses: 'বাস',
+    trHubStop: 'নামার স্থান',
+    trHubHow: 'কীভাবে বদলাবেন',
+    trHubTip: 'টিপস',
+    trNightTitle: '🌙 রাতে সাদাং স্টেশনে নামলে',
+    trNightBody: '৪ নম্বর লাইনের সিউলগামী শেষ ট্রেন সাদাং থেকে কাজের দিনে ০০:৩০, শনি ও ছুটির দিনে ২৩:২৮-এ ছাড়ে। ছুটির রাতে সাবওয়ে আগে বন্ধ হতে পারে — তাড়াতাড়ি বের হন।',
+    trNote: '১৯ ডিসেম্বর ২০২৬ বিকেলের Google Maps রুট ও কোরিয়ার MOLIT সাবওয়ে সময়সূচি অনুযায়ী। যানজট অনুযায়ী সময় আলাদা হতে পারে।',
+    trSimilar: 'প্রায় সমান',
+    trSlower: '{n} মিনিট বেশি',
+    trFaster: '{n} মিনিট কম'
+  },
+  vi: {
+    tabTransfer: 'Chuyển tuyến',
+    trTitle: 'Hướng dẫn chuyển xe buýt → tàu điện',
+    trSub: 'Đổi tuyến ở đâu và cách nào nhanh hơn — so sánh theo từng điểm đến.',
+    trBest: 'Đề xuất',
+    trAlt: 'Cách khác',
+    trLegBus: 'Xe buýt',
+    trLegSubway: 'Tàu điện',
+    trLegTransfer: 'Chuyển',
+    trLegWalk: 'Đi bộ',
+    trMin: 'phút',
+    trStops: 'trạm',
+    trAbout: 'khoảng',
+    trSubwayChange: 'Chuyển sang tàu điện',
+    trBusChange: 'Chuyển sang xe buýt',
+    trSadangExit: 'Xuống ở phía cổng số 9, rồi đi xuống bằng cổng số 8',
+    trHubTitle: 'Đổi tuyến ở đâu?',
+    trHubBuses: 'Xe buýt',
+    trHubStop: 'Xuống ở',
+    trHubHow: 'Cách chuyển',
+    trHubTip: 'Mẹo',
+    trNightTitle: '🌙 Nếu xuống Sadang buổi tối',
+    trNightBody: 'Chuyến tuyến 4 cuối về Seoul rời Sadang lúc 00:30 ngày thường, 23:28 thứ Bảy và ngày lễ. Cuối tuần tàu có thể hết sớm hơn chuyến buýt cuối — hãy đi sớm hơn.',
+    trNote: 'Theo tuyến Google Maps và lịch tàu điện MOLIT, chiều 19/12/2026. Giờ thực tế có thể thay đổi do giao thông.',
+    trSimilar: 'Tương đương',
+    trSlower: 'Lâu hơn {n} phút',
+    trFaster: 'Nhanh hơn {n} phút'
+  }
+};
+Object.keys(TR_UI).forEach(l => Object.assign(UI[l], TR_UI[l]));
 
 const PLACES = [
   {
@@ -1403,6 +1648,308 @@ const BUSES = [
   }
 ];
 
+const LINE_NAMES = {
+  l1: { ko: '1호선', en: 'Line 1', uz: '1-liniya', bn: '১ নম্বর লাইন', vi: 'Tuyến 1' },
+  l2: { ko: '2호선', en: 'Line 2', uz: '2-liniya', bn: '২ নম্বর লাইন', vi: 'Tuyến 2' },
+  l4: { ko: '4호선', en: 'Line 4', uz: '4-liniya', bn: '৪ নম্বর লাইন', vi: 'Tuyến 4' },
+  suin: { ko: '수인분당선', en: 'Suin–Bundang Line', uz: 'Suin-Bundang liniyasi', bn: 'সুইন-বুন্দাং লাইন', vi: 'Tuyến Suin–Bundang' },
+  in1: { ko: '인천1호선', en: 'Incheon Line 1', uz: 'Incheon 1-liniyasi', bn: 'ইনছন ১ নম্বর লাইন', vi: 'Tuyến 1 Incheon' }
+};
+
+const TRIPS = [
+  {
+    id: 'gangnam',
+    name: { ko: '강남역', en: 'Gangnam Station', uz: 'Gangnam stansiyasi', bn: 'গ্যাংনাম স্টেশন', vi: 'Ga Gangnam' },
+    hyangnam: {
+      total: 79,
+      legs: [
+        { kind: 'bus', lines: '8155 · 8156', from: '향남환승터미널', to: '사당역 (Sadang)', min: 64 },
+        { kind: 'transfer', at: '사당역 (Sadang)', mode: 'subway', sadang: true, min: 5 },
+        { kind: 'subway', line: 'l2', from: '사당역 (Sadang)', to: '강남역 (Gangnam)', stops: 4, min: 10 }
+      ],
+      alt: {
+        total: 78,
+        legs: [
+          { kind: 'bus', lines: '8156', from: '향남환승터미널', to: '의왕TG', min: 38 },
+          { kind: 'bus', lines: '3003', from: '의왕TG', to: '선바위역 (Seonbawi)', min: 16 },
+          { kind: 'bus', lines: '9200', from: '선바위역 (Seonbawi)', to: '강남역 (Gangnam)', min: 15 },
+          { kind: 'walk', min: 3 }
+        ],
+        note: {
+          ko: '시간은 비슷하지만 버스를 두 번 더 갈아타야 해요. 위의 지하철 경로가 더 쉬워요.',
+          en: 'About the same time, but you have to change buses twice more. The subway route above is simpler.',
+          uz: 'Vaqti deyarli bir xil, lekin avtobusni yana ikki marta almashtirasiz. Yuqoridagi metro yo‘li osonroq.',
+          bn: 'সময় প্রায় সমান, তবে বাস আরও দুবার বদলাতে হবে। উপরের সাবওয়ে পথ সহজ।',
+          vi: 'Thời gian tương đương nhưng phải đổi xe buýt thêm 2 lần. Cách đi tàu điện ở trên đơn giản hơn.'
+        }
+      }
+    },
+    namyang: {
+      total: 84,
+      legs: [
+        { kind: 'bus', lines: '1008', from: '남양사거리', to: '사당역 (Sadang)', min: 64 },
+        { kind: 'transfer', at: '사당역 (Sadang)', mode: 'subway', sadang: true, min: 5 },
+        { kind: 'subway', line: 'l2', from: '사당역 (Sadang)', to: '강남역 (Gangnam)', stops: 4, min: 10 }
+      ]
+    }
+  },
+  {
+    id: 'seoul',
+    name: { ko: '서울역', en: 'Seoul Station', uz: 'Seul vokzali', bn: 'সিউল স্টেশন', vi: 'Ga Seoul' },
+    hyangnam: {
+      total: 90,
+      legs: [
+        { kind: 'bus', lines: '8155 · 8156', from: '향남환승터미널', to: '사당역 (Sadang)', min: 64 },
+        { kind: 'transfer', at: '사당역 (Sadang)', mode: 'subway', sadang: true, min: 5 },
+        { kind: 'subway', line: 'l4', from: '사당역 (Sadang)', to: '서울역 (Seoul Stn)', stops: 7, min: 16 }
+      ],
+      alt: {
+        total: 103,
+        legs: [
+          { kind: 'bus', lines: '9802', from: '향남환승터미널', to: '수원역 (Suwon Stn)', min: 44 },
+          { kind: 'transfer', at: '수원역 (Suwon Stn)', mode: 'subway', min: 5 },
+          { kind: 'subway', line: 'l1', from: '수원역 (Suwon Stn)', to: '서울역 (Seoul Stn)', stops: 13, min: 54 }
+        ]
+      }
+    },
+    namyang: {
+      total: 93,
+      legs: [
+        { kind: 'bus', lines: '1008', from: '남양사거리', to: '사당역 (Sadang)', min: 64 },
+        { kind: 'transfer', at: '사당역 (Sadang)', mode: 'subway', sadang: true, min: 5 },
+        { kind: 'subway', line: 'l4', from: '사당역 (Sadang)', to: '서울역 (Seoul Stn)', stops: 7, min: 16 }
+      ]
+    }
+  },
+  {
+    id: 'myeongdong',
+    name: { ko: '명동', en: 'Myeongdong', uz: 'Myeongdong', bn: 'মিয়ংডং', vi: 'Myeongdong' },
+    hyangnam: {
+      total: 91,
+      legs: [
+        { kind: 'bus', lines: '8155 · 8156', from: '향남환승터미널', to: '사당역 (Sadang)', min: 64 },
+        { kind: 'transfer', at: '사당역 (Sadang)', mode: 'subway', sadang: true, min: 5 },
+        { kind: 'subway', line: 'l4', from: '사당역 (Sadang)', to: '명동역 (Myeongdong)', stops: 9, min: 20 }
+      ]
+    },
+    namyang: {
+      total: 95,
+      legs: [
+        { kind: 'bus', lines: '1008', from: '남양사거리', to: '사당역 (Sadang)', min: 64 },
+        { kind: 'transfer', at: '사당역 (Sadang)', mode: 'subway', sadang: true, min: 5 },
+        { kind: 'subway', line: 'l4', from: '사당역 (Sadang)', to: '명동역 (Myeongdong)', stops: 9, min: 20 }
+      ]
+    }
+  },
+  {
+    id: 'jamsil',
+    name: { ko: '잠실역', en: 'Jamsil Station', uz: 'Jamsil stansiyasi', bn: 'জামসিল স্টেশন', vi: 'Ga Jamsil' },
+    hyangnam: {
+      total: 91,
+      legs: [
+        { kind: 'bus', lines: '8155 · 8156', from: '향남환승터미널', to: '사당역 (Sadang)', min: 64 },
+        { kind: 'transfer', at: '사당역 (Sadang)', mode: 'subway', sadang: true, min: 5 },
+        { kind: 'subway', line: 'l2', from: '사당역 (Sadang)', to: '잠실역 (Jamsil)', stops: 10, min: 22 }
+      ]
+    },
+    namyang: {
+      total: 96,
+      legs: [
+        { kind: 'bus', lines: '1008', from: '남양사거리', to: '사당역 (Sadang)', min: 64 },
+        { kind: 'transfer', at: '사당역 (Sadang)', mode: 'subway', sadang: true, min: 5 },
+        { kind: 'subway', line: 'l2', from: '사당역 (Sadang)', to: '잠실역 (Jamsil)', stops: 10, min: 22 }
+      ]
+    }
+  },
+  {
+    id: 'terminal',
+    name: { ko: '고속터미널', en: 'Express Bus Terminal', uz: 'Express avtovokzal', bn: 'এক্সপ্রেস বাস টার্মিনাল', vi: 'Bến xe khách' },
+    hyangnam: {
+      total: 82,
+      legs: [
+        { kind: 'bus', lines: '8155 · 8156', from: '향남환승터미널', to: '남태령역 (Namtaeryeong)', min: 55 },
+        { kind: 'transfer', at: '남태령역 (Namtaeryeong)', mode: 'bus', min: 3 },
+        { kind: 'bus', lines: '4318', from: '남태령역 (Namtaeryeong)', to: '고속터미널 (Express Bus Terminal)', min: 16 }
+      ]
+    },
+    namyang: {
+      total: 88,
+      legs: [
+        { kind: 'bus', lines: '1008', from: '남양사거리', to: '사당역 (Sadang)', min: 64 },
+        { kind: 'transfer', at: '사당역 (Sadang)', mode: 'bus', min: 4 },
+        { kind: 'bus', lines: '4318', from: '사당역 (Sadang)', to: '고속터미널 (Express Bus Terminal)', min: 13 }
+      ]
+    }
+  },
+  {
+    id: 'suwon',
+    name: { ko: '수원역', en: 'Suwon Station', uz: 'Suwon stansiyasi', bn: 'সুওন স্টেশন', vi: 'Ga Suwon' },
+    hyangnam: {
+      total: 45,
+      legs: [
+        { kind: 'bus', lines: '9802', from: '향남환승터미널', to: '수원역 (Suwon Stn)', min: 44 }
+      ],
+      alt: {
+        total: 57,
+        legs: [
+          { kind: 'bus', lines: '8156', from: '향남환승터미널', to: '봉담읍행정복지센터', min: 18 },
+          { kind: 'bus', lines: '35', from: '봉담읍행정복지센터', to: '수원역 (Suwon Stn)', min: 24 },
+          { kind: 'walk', min: 4 }
+        ]
+      }
+    },
+    namyang: {
+      total: 39,
+      legs: [
+        { kind: 'bus', lines: '1008', from: '남양사거리', to: '어천역 (Eocheon)', min: 18 },
+        { kind: 'transfer', at: '어천역 (Eocheon)', mode: 'subway', min: 4 },
+        { kind: 'subway', line: 'suin', from: '어천역 (Eocheon)', to: '수원역 (Suwon Stn)', stops: 3, min: 11 }
+      ],
+      alt: {
+        total: 56,
+        legs: [
+          { kind: 'bus', lines: '1004', from: '남양사거리', to: '수원역 (Suwon Stn)', min: 56 }
+        ]
+      }
+    }
+  },
+  {
+    id: 'incheon',
+    name: { ko: '인천터미널', en: 'Incheon Bus Terminal', uz: 'Incheon avtovokzali', bn: 'ইনছন বাস টার্মিনাল', vi: 'Bến xe Incheon' },
+    hyangnam: {
+      total: 104,
+      legs: [
+        { kind: 'bus', lines: '9802', from: '향남환승터미널', to: '오목천역 (Omokcheon)', min: 32 },
+        { kind: 'transfer', at: '오목천역 (Omokcheon)', mode: 'subway', min: 4 },
+        { kind: 'subway', line: 'suin', from: '오목천역 (Omokcheon)', to: '원인재역 (Woninjae)', stops: 18, min: 50 },
+        { kind: 'transfer', at: '원인재역 (Woninjae)', mode: 'subway', min: 4 },
+        { kind: 'subway', line: 'in1', from: '원인재역 (Woninjae)', to: '인천터미널 (Incheon Bus Terminal)', stops: 4, min: 6 }
+      ]
+    },
+    namyang: {
+      total: 113,
+      legs: [
+        { kind: 'bus', lines: '1008', from: '남양사거리', to: '어천역 (Eocheon)', min: 18 },
+        { kind: 'transfer', at: '어천역 (Eocheon)', mode: 'subway', min: 4 },
+        { kind: 'subway', line: 'suin', from: '어천역 (Eocheon)', to: '원인재역 (Woninjae)', stops: 17, min: 46 },
+        { kind: 'transfer', at: '원인재역 (Woninjae)', mode: 'subway', min: 4 },
+        { kind: 'subway', line: 'in1', from: '원인재역 (Woninjae)', to: '인천터미널 (Incheon Bus Terminal)', stops: 4, min: 7 }
+      ]
+    }
+  }
+];
+
+const TRANSFER_HUBS = [
+  {
+    id: 'sadang',
+    name: '사당역 (Sadang)',
+    lines: '2호선 · 4호선',
+    buses: '8155 · 8156 (향남) · 1002 · 1008 (남양)',
+    stop: {
+      ko: '사당역 9번 출구 쪽 정류장',
+      en: 'Sadang Stn Exit 9 bus stop',
+      uz: 'Sadang st. 9-chiqish bekatı',
+      bn: 'সাদাং স্টেশন ৯ নম্বর এক্সিট বাস স্টপ',
+      vi: 'Trạm xe buýt gần cổng 9 ga Sadang'
+    },
+    how: {
+      ko: '8번 출구로 내려가면 2호선(강남·잠실 방면)과 4호선(서울역·명동 방면)으로 바로 갈아탈 수 있어요.',
+      en: 'Go down via Exit 8 to change directly to Line 2 (Gangnam, Jamsil) or Line 4 (Seoul Stn, Myeongdong).',
+      uz: '8-chiqish orqali pastga tushsangiz, 2-liniya (Gangnam, Jamsil) yoki 4-liniyaga (Seoul Stn, Myeongdong) to‘g‘ridan-to‘g‘ri o‘tishingiz mumkin.',
+      bn: '৮ নম্বর এক্সিট দিয়ে নিচে নামলেই ২ নম্বর লাইন (গ্যাংনাম, জামসিল) বা ৪ নম্বর লাইনে (সিউল স্টেশন, মিয়ংডং) সরাসরি বদলাতে পারবেন।',
+      vi: 'Đi xuống bằng cổng số 8 để chuyển thẳng sang tuyến 2 (Gangnam, Jamsil) hoặc tuyến 4 (Seoul, Myeongdong).'
+    },
+    tip: {
+      ko: '주말·공휴일 4호선 서울 방면 막차는 사당역 23:28, 평일은 00:30이에요.',
+      en: 'Last Line 4 train toward Seoul: 23:28 on weekends and holidays, 00:30 on weekdays.',
+      uz: '4-liniya Seul tomon oxirgi poyezdi: dam olish va bayramlarda 23:28, ish kunlari 00:30.',
+      bn: '৪ নম্বর লাইনের সিউলগামী শেষ ট্রেন: ছুটি ও শনিবার ২৩:২৮, কাজের দিন ০০:৩০।',
+      vi: 'Tàu cuối tuyến 4 về Seoul: 23:28 cuối tuần/ngày lễ, 00:30 ngày thường.'
+    }
+  },
+  {
+    id: 'yangjae',
+    name: '양재역 (Yangjae)',
+    lines: '3호선 · 신분당선',
+    buses: 'G8157 (향남) · G1003 (남양)',
+    stop: {
+      ko: '양재역 9번 출구 (커피빈 앞)',
+      en: 'Yangjae Stn Exit 9 (in front of Coffee Bean)',
+      uz: 'Yangjae st. 9-chiqish (Coffee Bean oldida)',
+      bn: 'ইয়াংজে স্টেশন ৯ নম্বর এক্সিট (কফি বিন-এর সামনে)',
+      vi: 'Ga Yangjae cổng số 9 (trước Coffee Bean)'
+    },
+    how: {
+      ko: '9번 출구에서 지하로 내려가면 3호선(교대·고속터미널 방면)과 신분당선(강남역까지 1정거장)이 이어져요.',
+      en: 'From Exit 9 go underground: Line 3 (Gyodae, Express Bus Terminal) and the Shinbundang Line (1 stop to Gangnam).',
+      uz: '9-chiqishdan yer ostiga tushsangiz: 3-liniya (Gyodae, Express Bus Terminal) va Shinbundang liniyasi (Gangnanggacha 1 bekat).',
+      bn: '৯ নম্বর এক্সিট থেকে নিচে নামলে: ৩ নম্বর লাইন (গিয়োদে, এক্সপ্রেস বাস টার্মিনাল) ও শিনবুন্দাং লাইন (গ্যাংনাম ১ স্টপ)।',
+      vi: 'Từ cổng số 9 đi xuống hầm: tuyến 3 (Gyodae, Bến xe khách) và tuyến Shinbundang (1 trạm tới Gangnam).'
+    },
+    tip: {
+      ko: 'G8157은 양재역에서 막차 23:50이에요. 서초역(2호선)·교대역(2·3호선)에서도 내릴 수 있어요.',
+      en: 'G8157 last bus from Yangjae is 23:50. You can also get off at Seocho (Line 2) or Gyodae (Line 2·3).',
+      uz: 'G8157 ning Yangjaedan oxirgi avtobusi 23:50. Seocho (2-liniya) yoki Gyodaeda (2·3-liniya) ham tushish mumkin.',
+      bn: 'G8157-এর ইয়াংজে থেকে শেষ বাস ২৩:৫০। সিওচো (২ নম্বর লাইন) বা গিয়োদে (২·৩ লাইন)-তেও নামা যায়।',
+      vi: 'Chuyến G8157 cuối từ Yangjae là 23:50. Có thể xuống ở Seocho (tuyến 2) hoặc Gyodae (tuyến 2·3).'
+    }
+  },
+  {
+    id: 'suwon',
+    name: '수원역 (Suwon)',
+    lines: '1호선 · 수인분당선',
+    buses: '35 · 9802 · 1004 · 400',
+    stop: {
+      ko: '수원역 광장 쪽 정류장 (노선마다 위치가 조금씩 달라요)',
+      en: 'Bus stops around Suwon Station plaza (vary by route)',
+      uz: 'Suwon stansiyasi maydonidagi bekatlar (yo‘nalishga qarab farq qiladi)',
+      bn: 'সুওন স্টেশন প্লাজার আশেপাশের বাস স্টপ (লাইন অনুযায়ী আলাদা)',
+      vi: 'Các trạm quanh quảng trường ga Suwon (khác nhau theo tuyến)'
+    },
+    how: {
+      ko: '1호선 서울역 방면 13정거장 54분이에요. 수인분당선으로 갈아탈 수 있는 역이기도 해요.',
+      en: 'Line 1 toward Seoul: 13 stops, 54 min. The Suin–Bundang Line also stops here.',
+      uz: '1-liniya Seul tomon: 13 bekat, 54 daqiqa. Suin-Bundang liniyasi ham shu yerda.',
+      bn: '১ নম্বর লাইন সিউলগামী: ১৩ স্টপ, ৫৪ মিনিট। সুইন-বুন্দাং লাইনও এখানে থামে।',
+      vi: 'Tuyến 1 hướng Seoul: 13 trạm, 54 phút. Tuyến Suin–Bundang cũng dừng ở đây.'
+    },
+    tip: {
+      ko: '향남에서는 9802번을 타면 갈아타지 않고 45분 만에 도착해요.',
+      en: 'From Hyangnam, bus 9802 reaches Suwon Station in 45 min with no transfer.',
+      uz: 'Hyangnamdan 9802 avtobusi almashishsiz 45 daqiqada yetib boradi.',
+      bn: 'হ্যাংনাম থেকে 9802 বাসে না বদলে ৪৫ মিনিটে পৌঁছাবেন।',
+      vi: 'Từ Hyangnam, xe 9802 đến ga Suwon trong 45 phút, không cần đổi xe.'
+    }
+  },
+  {
+    id: 'suin',
+    name: '어천역 · 오목천역 · 고색역',
+    lines: '수인분당선',
+    buses: '1008 → 어천역 · 9802 → 오목천역 · 35·9802·1004·400 → 고색역',
+    stop: {
+      ko: '어천역 · 오목천역 · 고색역 정류장',
+      en: 'Eocheon / Omokcheon / Gosaek Station stops',
+      uz: 'Eocheon / Omokcheon / Gosaek stansiya bekatlari',
+      bn: 'ইওচন / ওমকচন / গোসেক স্টেশন স্টপ',
+      vi: 'Trạm ga Eocheon / Omokcheon / Gosaek'
+    },
+    how: {
+      ko: '남양에서는 1008번을 타고 어천역에서 갈아타면 수원역까지 39분이에요. 향남 9802번은 오목천역에서 갈아타요.',
+      en: 'From Namyang, take 1008 to Eocheon Stn and change to the Suin–Bundang Line — 39 min to Suwon. From Hyangnam, 9802 stops at Omokcheon Stn.',
+      uz: 'Namyangdan 1008 ga chiqib Eocheon stansiyasida Suin-Bundang liniyasiga o‘tsangiz, Suwonga 39 daqiqa. Hyangnamdan 9802 Omokcheon stansiyasida to‘xtaydi.',
+      bn: 'নাম্যাং থেকে ১০০৮ নিয়ে ইওচন স্টেশনে সুইন-বুন্দাং লাইনে বদলালে সুওন ৩৯ মিনিট। হ্যাংনামের ৯৮০২ ওমকচন স্টেশনে থামে।',
+      vi: 'Từ Namyang, đi 1008 đến ga Eocheon rồi đổi tuyến Suin–Bundang: 39 phút tới Suwon. Xe 9802 từ Hyangnam dừng ở ga Omokcheon.'
+    },
+    tip: {
+      ko: '고색역에서는 수원역까지 한 정거장이에요. 인천 방면은 원인재역에서 인천1호선으로 갈아타요.',
+      en: 'From Gosaek it is one stop to Suwon. For Incheon, change to Incheon Line 1 at Woninjae.',
+      uz: 'Gosaekdan Suwongacha 1 bekat. Incheonga borish uchun Woninjaeda Incheon 1-liniyasiga o‘ting.',
+      bn: 'গোসেক থেকে সুওন ১ স্টপ। ইনছনের জন্য ওনিনজেতে ইনছন ১ নম্বর লাইনে বদলান।',
+      vi: 'Từ Gosaek chỉ 1 trạm tới Suwon. Đi Incheon thì đổi sang tuyến 1 Incheon tại Woninjae.'
+    }
+  }
+];
+
 let state = {
   lang: sessionStorage.getItem('nh:lang') || 'ko',
   tab: sessionStorage.getItem('nh:tab') || 'info',
@@ -1411,7 +1958,9 @@ let state = {
   busFrom: 'all',
   busTo: 'all',
   boardArea: 'all',
-  showOrig: {}
+  showOrig: {},
+  trFrom: 'hyangnam',
+  trDest: 'gangnam'
 };
 
 function t() { return UI[state.lang] || UI.ko; }
@@ -1533,6 +2082,13 @@ function renderText() {
   document.getElementById('t-bus-title').textContent = u.busTitle;
   document.getElementById('t-bus-sub').textContent = u.busSub;
   document.getElementById('t-bus-note').textContent = u.busNote;
+  document.getElementById('tab-transfer').textContent = u.tabTransfer;
+  document.getElementById('t-tr-title').textContent = u.trTitle;
+  document.getElementById('t-tr-sub').textContent = u.trSub;
+  document.getElementById('t-tr-hub-title').textContent = u.trHubTitle;
+  document.getElementById('t-tr-night-title').textContent = u.trNightTitle;
+  document.getElementById('t-tr-night-body').textContent = u.trNightBody;
+  document.getElementById('t-tr-note').textContent = u.trNote;
 
   // Update selects
   const areaSel = document.getElementById('post-area');
@@ -1601,6 +2157,26 @@ function renderFilters() {
     renderFilters();
     renderBuses();
   });
+
+  const trFromStrip = document.getElementById('tr-from-strip');
+  trFromStrip.innerHTML = ['hyangnam','namyang'].map(a =>
+    `<button type="button" class="chip ${state.trFrom===a?'active':''}" data-trfrom="${a}">${u.areas[a]}</button>`
+  ).join('');
+  trFromStrip.querySelectorAll('button').forEach(b => b.onclick = () => {
+    state.trFrom = b.dataset.trfrom;
+    renderFilters();
+    renderTransfer();
+  });
+
+  const trDestStrip = document.getElementById('tr-dest-strip');
+  trDestStrip.innerHTML = TRIPS.map(tr =>
+    `<button type="button" class="chip sub ${state.trDest===tr.id?'active':''}" data-trdest="${tr.id}">${esc(tr.name[state.lang] || tr.name.ko)}</button>`
+  ).join('');
+  trDestStrip.querySelectorAll('button').forEach(b => b.onclick = () => {
+    state.trDest = b.dataset.trdest;
+    renderFilters();
+    renderTransfer();
+  });
 }
 
 function renderBuses() {
@@ -1632,6 +2208,98 @@ function renderBuses() {
       </div>
       <div class="info-lines selectable">
         <div><strong>${u.via}</strong>${esc(b.via)}</div>
+      </div>
+    </article>
+  `).join('');
+}
+
+function legHtml(leg) {
+  const u = t();
+  const lang = state.lang;
+  if (leg.kind === 'bus') {
+    return `<div class="leg">
+      <span class="leg-k bus">${esc(u.trLegBus)}</span>
+      <div class="leg-main"><b>${esc(leg.lines)}</b><span>${esc(leg.from)} → ${esc(leg.to)}</span></div>
+      <span class="leg-min">${leg.min}${esc(u.trMin)}</span>
+    </div>`;
+  }
+  if (leg.kind === 'subway') {
+    const lineName = (LINE_NAMES[leg.line] || {})[lang] || leg.line;
+    return `<div class="leg">
+      <span class="leg-k subway">${esc(u.trLegSubway)}</span>
+      <div class="leg-main"><b>${esc(lineName)}</b><span>${esc(leg.from)} → ${esc(leg.to)} · ${leg.stops}${esc(u.trStops)}</span></div>
+      <span class="leg-min">${leg.min}${esc(u.trMin)}</span>
+    </div>`;
+  }
+  if (leg.kind === 'transfer') {
+    const txt = leg.sadang ? u.trSadangExit : (leg.mode === 'bus' ? u.trBusChange : u.trSubwayChange);
+    return `<div class="leg">
+      <span class="leg-k transfer">${esc(u.trLegTransfer)}</span>
+      <div class="leg-main"><b>${esc(leg.at)}</b><span>${esc(txt)}</span></div>
+      <span class="leg-min">${esc(u.trAbout)} ${leg.min}${esc(u.trMin)}</span>
+    </div>`;
+  }
+  return `<div class="leg">
+    <span class="leg-k">${esc(u.trLegWalk)}</span>
+    <div class="leg-main"></div>
+    <span class="leg-min">${leg.min}${esc(u.trMin)}</span>
+  </div>`;
+}
+
+function renderTransfer() {
+  const u = t();
+  const lang = state.lang;
+  const tr = TRIPS.find(x => x.id === state.trDest) || TRIPS[0];
+  const data = tr[state.trFrom] || tr.hyangnam;
+  const el = document.getElementById('tr-result');
+  let diffClass = 'same';
+  let diffText = u.trSimilar;
+  if (data.alt) {
+    const diff = data.alt.total - data.total;
+    if (diff > 2) { diffClass = ''; diffText = u.trSlower.replace('{n}', diff); }
+    else if (diff < -2) { diffClass = 'faster'; diffText = u.trFaster.replace('{n}', Math.abs(diff)); }
+  }
+  const legsHtml = legs => legs.filter(l => l.kind !== 'walk').map(legHtml).join('');
+  const altNote = data.alt && data.alt.note ? (data.alt.note[lang] || data.alt.note.ko) : '';
+  el.innerHTML = `<div class="trip-stack">
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-meta" style="margin-top:0">
+            <span class="tag area">${esc(u.areas[state.trFrom])}</span>
+            <span class="tag">${esc(u.trBest)}</span>
+          </div>
+          <h3 class="card-title" style="margin-top:8px">${esc(tr.name[lang] || tr.name.ko)}</h3>
+        </div>
+        <div class="trip-total"><b>${data.total}</b><span>${esc(u.trAbout)} ${esc(u.trMin)}</span></div>
+      </div>
+      <div class="legs selectable">${legsHtml(data.legs)}</div>
+    </article>
+    ${data.alt ? `<article class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-meta" style="margin-top:0"><span class="tag">${esc(u.trAlt)}</span></div>
+          <h3 class="card-title" style="margin-top:8px">${esc(tr.name[lang] || tr.name.ko)}</h3>
+        </div>
+        <div class="trip-total"><b>${data.alt.total}</b><span>${esc(u.trAbout)} ${esc(u.trMin)}</span></div>
+      </div>
+      <div class="legs selectable">${legsHtml(data.alt.legs)}</div>
+      <div class="diff-line ${diffClass}">${esc(diffText)}</div>
+      ${altNote ? `<p class="card-desc" style="font-size:13px;color:var(--quiet)">${esc(altNote)}</p>` : ''}
+    </article>` : ''}
+  </div>`;
+
+  document.getElementById('tr-hubs').innerHTML = TRANSFER_HUBS.map(h => `
+    <article class="card">
+      <div>
+        <h3 class="card-title">${esc(h.name)}</h3>
+        <div class="card-meta"><span class="tag area">${esc(h.lines)}</span></div>
+      </div>
+      <div class="info-lines selectable">
+        <div><strong>${esc(u.trHubBuses)}</strong>${esc(h.buses)}</div>
+        <div><strong>${esc(u.trHubStop)}</strong>${esc(h.stop[lang] || h.stop.ko)}</div>
+        <div><strong>${esc(u.trHubHow)}</strong>${esc(h.how[lang] || h.how.ko)}</div>
+        <div><strong>${esc(u.trHubTip)}</strong>${esc(h.tip[lang] || h.tip.ko)}</div>
       </div>
     </article>
   `).join('');
@@ -1781,7 +2449,7 @@ function renderPromo() {
 function switchTab(tab) {
   state.tab = tab;
   sessionStorage.setItem('nh:tab', tab);
-  ['info','bus','board','promo'].forEach(k => {
+  ['info','bus','transfer','board','promo'].forEach(k => {
     document.getElementById(`view-${k}`).classList.toggle('hidden', k !== tab);
     document.getElementById(`tab-${k}`).classList.toggle('active', k === tab);
   });
@@ -1794,6 +2462,7 @@ function renderAll() {
   renderFilters();
   renderPlaces();
   renderBuses();
+  renderTransfer();
   renderPosts();
   renderPromo();
   switchTab(state.tab);

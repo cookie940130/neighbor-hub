@@ -530,7 +530,7 @@
       <h1 id="t-app-title">이웃허브 · 향남·남양·수원</h1>
       <p id="t-app-sub">외국인 근로자·이주민을 위한 동네 생활·소통 웹앱</p>
     </div>
-    <span class="proto-badge" id="t-proto">시제품 v1</span>
+    <span class="proto-badge" id="t-proto" style="background:var(--green-bg);color:var(--green);">● 실시간 DB</span>
   </header>
 
   <div class="strip-wrap">
@@ -1424,6 +1424,43 @@ function showToast(msg) {
   showToast._timer = setTimeout(() => el.classList.remove('show'), 1800);
 }
 
+const SB_URL = 'https://tuxyuntnbhpgvxfmphrz.supabase.co';
+const SB_KEY = 'sb_publishable_cD9E_oGdCsrQvjYn60ttjA_cEDTLdl_';
+let remotePosts = null;
+let sbError = false;
+
+async function fetchRemotePosts() {
+  try {
+    const res = await fetch(`${SB_URL}/rest/v1/posts?select=*`, {
+      headers: { apikey: SB_KEY, Accept: 'application/json' }
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const rows = await res.json();
+    remotePosts = (Array.isArray(rows) ? rows : []).map((r, i) => ({
+      id: `sb_${i}_${(r.body || '').slice(0, 12)}`,
+      sample: false,
+      remote: true,
+      area: r.area || 'hyangnam',
+      cat: r.cat || 'tip',
+      author: r.author || 'Neighbor',
+      time: '공유됨',
+      body: r.body || '',
+      likes: r.likes || 0
+    })).reverse();
+    sbError = false;
+  } catch (e) {
+    sbError = true;
+    remotePosts = null;
+  }
+  const badge = document.getElementById('t-proto');
+  if (badge) {
+    badge.textContent = sbError ? '오프라인 보기' : '● 실시간 DB';
+    badge.style.background = sbError ? 'var(--amber-bg)' : 'var(--green-bg)';
+    badge.style.color = sbError ? 'var(--amber)' : 'var(--green)';
+  }
+  renderPosts();
+}
+
 function getUserPosts() {
   const out = [];
   for (let i = 0; i < localStorage.length; i++) {
@@ -1637,7 +1674,8 @@ function renderPlaces() {
 function renderPosts() {
   const u = t();
   const userPosts = getUserPosts();
-  const allPosts = [...userPosts, ...SAMPLE_POSTS].filter(p =>
+  const basePosts = remotePosts !== null ? remotePosts : SAMPLE_POSTS;
+  const allPosts = [...userPosts, ...basePosts].filter(p =>
     state.boardArea === 'all' || p.area === state.boardArea
   );
   const el = document.getElementById('posts-list');
@@ -1666,7 +1704,7 @@ function renderPosts() {
             <div><strong>${esc(p.author || '익명')}</strong>${esc(p.time || '')}</div>
           </div>
         </div>
-        ${!p.sample ? `<button class="btn small" type="button" data-del="${esc(p.id)}">${u.deletePost}</button>` : ''}
+        ${!p.sample && !p.remote ? `<button class="btn small" type="button" data-del="${esc(p.id)}">${u.deletePost}</button>` : ''}
       </div>
       <p class="card-desc">${esc(bodyText)}</p>
       <div class="card-actions" style="justify-content:flex-start">
@@ -1765,29 +1803,47 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
   btn.onclick = () => switchTab(btn.dataset.tab);
 });
 
-document.getElementById('btn-submit-post').onclick = () => {
+document.getElementById('btn-submit-post').onclick = async () => {
   const bodyEl = document.getElementById('post-body');
   const authorEl = document.getElementById('post-author');
+  const btn = document.getElementById('btn-submit-post');
   const body = bodyEl.value.trim();
   if (!body) { showToast(t().needBody); bodyEl.focus(); return; }
-  const id = Date.now().toString(36) + Math.random().toString(36).slice(2,5);
-  const post = {
-    id,
-    sample: false,
-    area: document.getElementById('post-area').value,
-    cat: document.getElementById('post-cat').value,
-    author: authorEl.value.trim() || '익명',
-    time: new Date().toLocaleTimeString('ko-KR', {hour:'2-digit', minute:'2-digit'}),
-    body,
-    createdAt: Date.now()
-  };
-  localStorage.setItem(`nh:post:${id}`, JSON.stringify(post));
-  bodyEl.value = '';
-  showToast(t().posted);
-  renderPosts();
+  const area = document.getElementById('post-area').value;
+  const cat = document.getElementById('post-cat').value;
+  const author = authorEl.value.trim() || '이웃';
+  btn.disabled = true;
+  try {
+    const res = await fetch(`${SB_URL}/rest/v1/posts`, {
+      method: 'POST',
+      headers: {
+        apikey: SB_KEY,
+        'Content-Type': 'application/json',
+        Prefer: 'return=minimal'
+      },
+      body: JSON.stringify({ area, cat, author, body, likes: 0 })
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    bodyEl.value = '';
+    showToast('실시간 게시판에 올라갔어요!');
+    await fetchRemotePosts();
+  } catch (e) {
+    const id = Date.now().toString(36) + Math.random().toString(36).slice(2,5);
+    localStorage.setItem(`nh:post:${id}`, JSON.stringify({
+      id, sample: false, area, cat, author,
+      time: new Date().toLocaleTimeString('ko-KR', {hour:'2-digit', minute:'2-digit'}),
+      body, createdAt: Date.now()
+    }));
+    bodyEl.value = '';
+    showToast(t().posted);
+    renderPosts();
+  } finally {
+    btn.disabled = false;
+  }
 };
 
 renderAll();
+fetchRemotePosts();
 </script>
 </body>
 </html>
